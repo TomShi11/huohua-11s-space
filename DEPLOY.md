@@ -16,13 +16,13 @@ Vercel 会自动在 Cloudflare 里指引 DNS，并自动签发 HTTPS 证书。
    | Type | `CNAME` |
    | Name | `huohua` |
    | Target | Vercel 页面上显示的那个地址（形如 `xxxx.vercel-dns-017.com`） |
-   | Proxy | **DNS only（灰云）** |
+   | Proxy | **Proxied（橙云代理）** 或 **DNS only（仅初次签发）** |
 
-   > 灰云是必须的。开橙云代理会和 Vercel 的证书签发冲突。
-   > 你的 `download.11s.space` 现在也是这么配的（解析到 `f8c459f9908c3a32.vercel-dns-017.com`）。
-
-6. 回 Vercel 的 Domains 页面等状态变成 **Valid Configuration**，HTTPS 自动就绪。
-
+   > **国内打不开网站的关键排查**：
+   > 若一直设为「DNS only（灰云）」，国内访问会直连 Vercel 位于美国的 IP（216.198.79.1），
+   > 经常遭遇网络阻断、TCP 重置或证书吊销脱机错误（CRYPT_E_REVOCATION_OFFLINE），表现为「有时打不开网站」。
+   > **推荐方案 A（彻底解决，推荐）**：直接使用 **Cloudflare Pages** 托管（导入该仓库，构建输出目录填空或 `.`），绑定 `huohua.11s.space`，享受 Cloudflare 全球与国内边缘节点加速，零阻断。
+   > **方案 B（保留 Vercel）**：Cloudflare 仪表盘 → **SSL/TLS** → 加密模式选为 **Full（完全）**。待 Vercel 首次证书就绪后，将 DNS 记录从灰云切换为 **橙云（Proxied）**，由 Cloudflare 边缘节点代理流量，即可完美解决国内访问超时。
 ## 之后就不用管了
 
 `main` 分支每次 push，Vercel 自动重新部署。
