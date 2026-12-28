@@ -192,7 +192,7 @@ footer .links{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin
       <a class="btn btn-ghost" href="https://github.com/TomShi11/douyin-spark-keeper" target="_blank" rel="noopener">查看源码</a>
     </div>
     <ul class="meta">
-      <li>v2.0.4</li><li>Manifest V3</li><li>仅本地运行 · 不上传数据</li><li>MIT 开源</li>
+      <li>v2.0.5</li><li>Manifest V3</li><li>仅本地运行 · 不上传数据</li><li>MIT 开源</li>
     </ul>
   </div>
 </div>
@@ -213,7 +213,7 @@ footer .links{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin
       <p>抖音火花需要双方每天互发消息才能延续。好友一多，逐个点开发消息就成了负担。</p>
     </div>
     <div class="grid">
-      <div class="card"><span class="ico">🕐</span><h3>定时静默执行</h3><p>浏览器启动后随机延迟 1–5 分钟，在后台标签页打开抖音私信，完成后自动关闭，全程不切换到前台。</p></div>
+      <div class="card"><span class="ico">🕐</span><h3>启动即跑 · 可选定时</h3><p>默认在浏览器启动后立即于后台静默打开抖音私信执行，也可在设置中指定每日固定时间自动触发，全程不抢焦点。</p></div>
       <div class="card"><span class="ico">🔍</span><h3>自动识别火花</h3><p>滚动扫描完整会话列表（含虚拟列表未渲染部分），识别火花标记与「重燃中」状态。</p></div>
       <div class="card"><span class="ico">🎯</span><h3>不会发错人</h3><p>以头像指纹认人，点开会话后二次校验身份 —— 列表会因新消息随时重排。</p></div>
       <div class="card"><span class="ico">🛡️</span><h3>四重防重复</h3><p>每日闸门 → 身份校验 → 读取页面聊天记录 → 失败不重试。宁可漏发，不重复打扰。</p></div>
@@ -272,6 +272,7 @@ footer .links{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin
       <table>
         <tr><th style="width:150px">项目</th><th style="width:170px">默认值</th><th>说明</th></tr>
         <tr><td>自动执行</td><td class="d">开启</td><td class="d">关闭后仅支持手动触发</td></tr>
+        <tr><td>执行时机</td><td class="d">启动浏览器立即执行</td><td class="d">默认启动即跑；可切换为每日定时执行并自定义时间</td></tr>
         <tr><td>发送内容</td><td class="d">🔥 火花表情</td><td class="d">可改成其他 emoji 或短语；<b>不要填 <code>[火花]</code></b> 这类方括号写法，抖音会原样显示为文字</td></tr>
         <tr><td>单次上限</td><td class="d">50 人</td><td class="d">最大 100</td></tr>
         <tr><td>发送间隔</td><td class="d">2–5 秒随机</td><td class="d">已刻意放缓，不建议调快</td></tr>
