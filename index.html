@@ -4,321 +4,1091 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>抖音续火花助手 · 下载与使用说明</title>
-<meta name="description" content="抖音续火花助手 —— 每天自动为抖音好友续火花的 Microsoft Edge 扩展。后台静默执行，不抢焦点，同一天不重复发送。">
-<meta name="theme-color" content="#fe2c55">
+<meta name="description" content="抖音续火花助手 —— 每天自动为抖音好友续火花的 Microsoft Edge / Chrome 扩展。默认启动浏览器立即静默执行，可选每日定时，不抢焦点，同一天不重复发送。">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="icon.png">
 <meta property="og:title" content="抖音续火花助手">
-<meta property="og:description" content="每天自动为抖音好友续火花的 Edge 扩展，后台静默执行。">
+<meta property="og:description" content="每天自动为抖音好友续火花的浏览器扩展，默认启动即跑、可选每日定时，后台静默执行。">
 <meta property="og:image" content="icon.png">
 <style>
-:root{
-  --brand:#fe2c55; --brand-2:#ff7a3c; --brand-ink:#c9123c;
-  --bg:#f5f6f9; --bg-2:#ffffff; --card:#ffffff;
-  --ink:#15161a; --ink-2:#5b5d68; --ink-3:#8b8d99;
-  --line:#e6e7ee; --soft:#f2f3f7;
-  --ok:#12a150; --warn:#e8a300;
-  --shadow:0 1px 2px rgba(16,18,32,.05),0 10px 30px rgba(16,18,32,.07);
-  --radius:16px;
+/* Liquid Glass / LiquidUI Design System — Landing Page */
+:root {
+  color-scheme: light dark;
+
+  --page: #ffffff;
+  --ink: #000000;
+  --soft: #6e6e73;
+  --faint: rgba(0, 0, 0, 0.38);
+  --line: #e3e3e6;
+  --block: #f5f5f7;
+
+  --lg-accent: #007aff;
+  --lg-spark: #ff5e2b;
+  --lg-ok: #1b8a3a;
+  --lg-ok-dot: #34c759;
+  --lg-warn: #b86600;
+  --lg-err: #e12328;
+
+  /* LiquidUI Glass Surface Tokens (Light) */
+  --lg-bg: rgba(253, 253, 253, 0.72);
+  --lg-bg-hover: rgba(255, 255, 255, 0.86);
+  --lg-item-hover: rgba(0, 0, 0, 0.06);
+  --lg-item-active: rgba(0, 0, 0, 0.11);
+  --lg-blur: blur(16px) saturate(1.5);
+  --lg-shadow:
+    inset 0 1px 0.5px rgba(255, 255, 255, 0.9),
+    inset 0 -0.5px 0.5px rgba(255, 255, 255, 0.38),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.45),
+    0 0 0 0.5px rgba(0, 0, 0, 0.11),
+    0 10px 26px -6px rgba(0, 0, 0, 0.085);
+
+  --lg-prominent-bg: linear-gradient(180deg, rgba(16, 138, 255, 0.92), rgba(0, 122, 255, 0.96));
+  --lg-prominent-shadow:
+    inset 0 1px 0.75px rgba(255, 255, 255, 0.48),
+    inset 0 -1px 1px rgba(0, 44, 120, 0.22),
+    0 0 0 0.5px rgba(0, 95, 210, 0.28),
+    0 10px 24px -4px rgba(0, 122, 255, 0.36);
+
+  --lg-specular-color: rgba(255, 255, 255, 0.76);
+  --ambient-a: rgba(255, 118, 64, 0.18);
+  --ambient-b: rgba(0, 122, 255, 0.15);
+  --ambient-c: rgba(175, 82, 222, 0.1);
+
+  --font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "PingFang SC", "Hiragino Sans GB", "Segoe UI", "Microsoft YaHei", system-ui, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
-@media (prefers-color-scheme:dark){
-  .topbar{background:rgba(16,17,22,.86)}
-  :root{
-    --bg:#101116; --bg-2:#15161c; --card:#1a1b22;
-    --ink:#f1f2f6; --ink-2:#a8aab6; --ink-3:#7c7e8c;
-    --line:#2a2b35; --soft:#20212a;
-    --shadow:0 1px 2px rgba(0,0,0,.3),0 12px 34px rgba(0,0,0,.35);
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --page: #000000;
+    --ink: #ffffff;
+    --soft: #98989d;
+    --faint: rgba(255, 255, 255, 0.38);
+    --line: #2c2c2e;
+    --block: #161617;
+
+    --lg-accent: #0a84ff;
+    --lg-spark: #ff7d47;
+    --lg-ok: #30d158;
+    --lg-ok-dot: #30d158;
+    --lg-warn: #ffd60a;
+    --lg-err: #ff6961;
+
+    --lg-bg: rgba(38, 38, 42, 0.7);
+    --lg-bg-hover: rgba(54, 54, 60, 0.78);
+    --lg-item-hover: rgba(255, 255, 255, 0.1);
+    --lg-item-active: rgba(255, 255, 255, 0.16);
+    --lg-blur: blur(18px) saturate(1.55);
+    --lg-shadow:
+      inset 0 0.75px 0.5px rgba(255, 255, 255, 0.26),
+      inset 0 -0.5px 0.5px rgba(255, 255, 255, 0.15),
+      0 0 0 0.5px rgba(0, 0, 0, 0.45),
+      0 12px 30px -6px rgba(0, 0, 0, 0.52);
+
+    --lg-prominent-bg: linear-gradient(180deg, rgba(28, 146, 255, 0.9), rgba(10, 132, 255, 0.94));
+    --lg-prominent-shadow:
+      inset 0 1px 0.75px rgba(255, 255, 255, 0.38),
+      inset 0 -1px 1px rgba(0, 32, 96, 0.34),
+      0 0 0 0.5px rgba(10, 132, 255, 0.4),
+      0 10px 26px -4px rgba(10, 132, 255, 0.44);
+
+    --lg-specular-color: rgba(255, 255, 255, 0.24);
+    --ambient-a: rgba(255, 118, 64, 0.24);
+    --ambient-b: rgba(10, 132, 255, 0.24);
+    --ambient-c: rgba(191, 90, 242, 0.16);
   }
 }
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{
-  margin:0;color:var(--ink);background:var(--bg);
-  font:15.5px/1.75 "Microsoft YaHei","PingFang SC",-apple-system,"Segoe UI",Roboto,sans-serif;
-  -webkit-font-smoothing:antialiased;
-}
-a{color:var(--brand);text-decoration:none}
-a:hover{text-decoration:underline}
-code{
-  font-family:"Cascadia Code",Consolas,ui-monospace,monospace;font-size:.88em;
-  background:var(--soft);border:1px solid var(--line);
-  padding:.08em .42em;border-radius:5px;white-space:nowrap;
-}
-.wrap{max-width:880px;margin:0 auto;padding:0 22px}
 
-/* ── 顶栏 ── */
-.topbar{
-  position:sticky;top:0;z-index:20;backdrop-filter:blur(12px);
-  background:rgba(245,246,249,.86);
-  background:color-mix(in srgb,var(--bg) 84%,transparent);
-  border-bottom:1px solid var(--line);
-}
-.topbar .wrap{display:flex;align-items:center;gap:12px;height:56px}
-.topbar .mark{width:26px;height:26px;border-radius:8px;flex:0 0 auto;
-  background:linear-gradient(150deg,var(--brand-2),var(--brand) 70%);
-  display:grid;place-items:center;font-size:14px}
-.topbar .name{font-weight:700;font-size:15px;letter-spacing:.2px}
-.topbar nav{margin-left:auto;display:flex;gap:20px;font-size:14px}
-.topbar nav a{color:var(--ink-2)}
-.topbar nav a:hover{color:var(--brand);text-decoration:none}
-@media(max-width:620px){.topbar nav{gap:14px;font-size:13px}.topbar nav .hide-sm{display:none}}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #000000;
+  --ink: #ffffff;
+  --soft: #98989d;
+  --faint: rgba(255, 255, 255, 0.38);
+  --line: #2c2c2e;
+  --block: #161617;
 
-/* ── Hero ── */
-.hero{position:relative;overflow:hidden;padding:64px 0 56px;text-align:center}
-.hero::before{
-  content:"";position:absolute;inset:-40% 0 auto 50%;translate:-50% 0;
-  width:820px;height:520px;pointer-events:none;
-  background:radial-gradient(closest-side,rgba(254,44,85,.16),transparent 72%);
-}
-.hero>*{position:relative}
-.logo{
-  width:84px;height:84px;border-radius:22px;margin:0 auto 22px;
-  background:linear-gradient(150deg,var(--brand-2),var(--brand) 72%);
-  display:grid;place-items:center;font-size:42px;line-height:1;
-  box-shadow:0 8px 26px rgba(254,44,85,.36);
-}
-.hero h1{font-size:clamp(26px,5.4vw,36px);margin:0 0 12px;font-weight:800;letter-spacing:-.4px}
-.tagline{margin:0 auto;max-width:520px;color:var(--ink-2);font-size:16px}
-.cta{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:30px 0 16px}
-.btn{
-  display:inline-flex;align-items:center;gap:8px;
-  padding:13px 28px;border-radius:11px;font-weight:700;font-size:15.5px;
-  border:1px solid transparent;transition:transform .08s ease,background .16s,box-shadow .16s;
-}
-.btn:hover{text-decoration:none}
-.btn:active{transform:translateY(1px)}
-.btn-primary{background:var(--brand);color:#fff;box-shadow:0 4px 16px rgba(254,44,85,.34)}
-.btn-primary:hover{background:var(--brand-ink)}
-.btn-ghost{background:var(--card);color:var(--ink);border-color:var(--line);box-shadow:var(--shadow)}
-.btn-ghost:hover{border-color:var(--ink-3)}
-.meta{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:0;padding:0;list-style:none}
-.meta li{
-  font-size:12.5px;color:var(--ink-2);background:var(--soft);
-  border:1px solid var(--line);border-radius:999px;padding:3px 11px;
+  --lg-accent: #0a84ff;
+  --lg-spark: #ff7d47;
+  --lg-ok: #30d158;
+  --lg-ok-dot: #30d158;
+  --lg-warn: #ffd60a;
+  --lg-err: #ff6961;
+
+  --lg-bg: rgba(38, 38, 42, 0.7);
+  --lg-bg-hover: rgba(54, 54, 60, 0.78);
+  --lg-item-hover: rgba(255, 255, 255, 0.1);
+  --lg-item-active: rgba(255, 255, 255, 0.16);
+  --lg-blur: blur(18px) saturate(1.55);
+  --lg-shadow:
+    inset 0 0.75px 0.5px rgba(255, 255, 255, 0.26),
+    inset 0 -0.5px 0.5px rgba(255, 255, 255, 0.15),
+    0 0 0 0.5px rgba(0, 0, 0, 0.45),
+    0 12px 30px -6px rgba(0, 0, 0, 0.52);
+
+  --lg-prominent-bg: linear-gradient(180deg, rgba(28, 146, 255, 0.9), rgba(10, 132, 255, 0.94));
+  --lg-prominent-shadow:
+    inset 0 1px 0.75px rgba(255, 255, 255, 0.38),
+    inset 0 -1px 1px rgba(0, 32, 96, 0.34),
+    0 0 0 0.5px rgba(10, 132, 255, 0.4),
+    0 10px 26px -4px rgba(10, 132, 255, 0.44);
+
+  --lg-specular-color: rgba(255, 255, 255, 0.24);
+  --ambient-a: rgba(255, 118, 64, 0.24);
+  --ambient-b: rgba(10, 132, 255, 0.24);
+  --ambient-c: rgba(191, 90, 242, 0.16);
 }
 
-/* ── 区块 ── */
-section{padding:44px 0}
-.sec-head{margin:0 0 22px}
-.sec-head h2{margin:0;font-size:20px;font-weight:750;letter-spacing:-.2px;display:flex;align-items:center;gap:9px}
-.sec-head h2::before{content:"";width:4px;height:19px;border-radius:3px;
-  background:linear-gradient(var(--brand-2),var(--brand))}
-.sec-head p{margin:7px 0 0;color:var(--ink-2);font-size:14.5px}
-
-.note{
-  display:flex;gap:12px;align-items:flex-start;
-  background:var(--card);border:1px solid var(--line);border-left:3px solid var(--warn);
-  border-radius:12px;padding:14px 16px;font-size:14.5px;color:var(--ink-2);
-  box-shadow:var(--shadow);
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  position: relative;
+  margin: 0;
+  color: var(--ink);
+  background: var(--page);
+  font: 15.5px/1.68 var(--font-family);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
 }
-.note b{color:var(--ink)}
 
-.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
-.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
-  padding:19px 20px;box-shadow:var(--shadow)}
-.card .ico{font-size:22px;line-height:1;display:block;margin-bottom:9px}
-.card h3{margin:0 0 5px;font-size:15px;font-weight:700}
-.card p{margin:0;color:var(--ink-2);font-size:14px;line-height:1.65}
-
-/* ── 步骤 ── */
-ol.steps{list-style:none;counter-reset:s;margin:0;padding:0;display:grid;gap:12px}
-ol.steps li{
-  counter-increment:s;position:relative;
-  background:var(--card);border:1px solid var(--line);border-radius:13px;
-  padding:16px 18px 16px 58px;box-shadow:var(--shadow);
+a { color: var(--lg-accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+a:focus-visible, button:focus-visible, summary:focus-visible {
+  outline: 2px solid var(--lg-accent);
+  outline-offset: 2px;
 }
-ol.steps li::before{
-  content:counter(s);position:absolute;left:17px;top:15px;
-  width:26px;height:26px;border-radius:50%;
-  background:linear-gradient(150deg,var(--brand-2),var(--brand) 72%);color:#fff;
-  font-size:13.5px;font-weight:700;display:grid;place-items:center;
+
+code {
+  font-family: var(--font-mono);
+  font-size: 0.87em;
+  background: var(--block);
+  padding: 0.12em 0.46em;
+  border-radius: 7px;
+  white-space: nowrap;
 }
-ol.steps b{display:block;font-size:15px;margin-bottom:2px}
-ol.steps span{color:var(--ink-2);font-size:14px}
 
-/* ── 表格 ── */
-.tbl{background:var(--card);border:1px solid var(--line);border-radius:13px;
-  overflow:hidden;box-shadow:var(--shadow)}
-table{width:100%;border-collapse:collapse;font-size:14.5px}
-th,td{padding:11px 16px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
-tr:last-child td{border-bottom:0}
-th{background:var(--soft);font-size:13px;color:var(--ink-2);font-weight:650}
-td:first-child{white-space:nowrap;font-weight:600}
-td.d{font-weight:400;color:var(--ink-2)}
-.badge{display:inline-block;min-width:26px;text-align:center;color:#fff;
-  border-radius:6px;padding:1px 7px;font-size:12.5px;font-weight:700}
-.b-run{background:#8b8d99}.b-ok{background:var(--ok)}.b-err{background:var(--brand)}
+.wrap {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
 
-/* ── FAQ ── */
-details{background:var(--card);border:1px solid var(--line);border-radius:12px;
-  padding:0 18px;margin-bottom:10px;box-shadow:var(--shadow)}
-details summary{cursor:pointer;list-style:none;padding:14px 0;font-weight:650;font-size:15px;
-  display:flex;align-items:center;gap:9px}
-details summary::-webkit-details-marker{display:none}
-details summary::before{content:"+";color:var(--brand);font-weight:800;font-size:17px;width:14px}
-details[open] summary::before{content:"−"}
-details .body{padding:0 0 15px 23px;color:var(--ink-2);font-size:14.5px}
-details .body p{margin:0 0 8px}
-details .body p:last-child{margin:0}
+/* ---------- 柔和顶部氛围光场 ---------- */
+.ambient-field {
+  position: fixed;
+  inset: -80px 0 auto 0;
+  height: 520px;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(46% 68% at 24% 10%, var(--ambient-a), transparent 72%),
+    radial-gradient(44% 66% at 76% 14%, var(--ambient-b), transparent 74%),
+    radial-gradient(36% 58% at 52% 28%, var(--ambient-c), transparent 76%);
+}
 
-/* ── 底部 ── */
-footer{border-top:1px solid var(--line);padding:30px 0 44px;text-align:center;
-  color:var(--ink-3);font-size:13px}
-footer .links{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-bottom:10px;font-size:14px}
+main, footer, header { position: relative; z-index: 1; }
+
+/* ---------- Liquid Glass 通用光学材质与指针镜面高光 ---------- */
+.lg-surface {
+  position: relative;
+  isolation: isolate;
+  background: var(--lg-bg);
+  backdrop-filter: var(--lg-blur);
+  -webkit-backdrop-filter: var(--lg-blur);
+  box-shadow: var(--lg-shadow);
+  transition: background-color 180ms ease, transform 220ms cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 200ms ease;
+}
+
+[data-lg-specular]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    140px circle at var(--lg-mx, 50%) var(--lg-my, 50%),
+    var(--lg-specular-color),
+    transparent 68%
+  );
+  transition: opacity 220ms ease;
+}
+[data-lg-specular]:hover::after { opacity: 1; }
+
+/* ---------- 悬浮液态玻璃胶囊导航栏 (LiquidUI Floating Capsule + Top Fade Veil) ---------- */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  padding: 16px 16px 20px;
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    var(--page) 30%,
+    color-mix(in srgb, var(--page) 74%, transparent) 70%,
+    transparent 100%
+  );
+}
+
+.topbar-dock {
+  pointer-events: auto;
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 5px 6px 5px 14px;
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.brand-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--ink);
+  font-weight: 700;
+  font-size: 14.5px;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+.brand-link:hover { text-decoration: none; }
+
+.brand-mark {
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  background: rgba(255, 94, 43, 0.14);
+  color: var(--lg-spark);
+  flex: 0 0 auto;
+}
+
+.topbar nav {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.topbar nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 34px;
+  padding: 6px 13px;
+  border-radius: 999px;
+  color: var(--soft);
+  font-size: 13.5px;
+  font-weight: 500;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+.topbar nav a:hover {
+  color: var(--ink);
+  background: var(--lg-item-hover);
+  text-decoration: none;
+}
+
+.theme-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+  flex: 0 0 auto;
+  transition: background-color 150ms ease, transform 180ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.theme-btn:hover { background: var(--lg-item-hover); }
+.theme-btn:active { background: var(--lg-item-active); transform: scale(0.94); }
+
+/* ---------- Hero 巨型排版 + 液态玻璃焦点操作 ---------- */
+.hero {
+  padding: 46px 0 36px;
+  text-align: center;
+}
+
+.hero-badge {
+  width: 72px;
+  height: 72px;
+  margin: 0 auto 24px;
+  border-radius: 22px;
+  display: grid;
+  place-items: center;
+  color: var(--lg-spark);
+}
+
+.hero h1 {
+  margin: 0 0 14px;
+  font-size: clamp(36px, 6.2vw, 56px);
+  line-height: 1.06;
+  font-weight: 700;
+  letter-spacing: -0.035em;
+}
+
+.tagline {
+  margin: 0 auto;
+  max-width: 560px;
+  font-size: clamp(16px, 2.2vw, 19px);
+  line-height: 1.5;
+  color: var(--soft);
+}
+
+.cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+  margin: 30px 0 18px;
+}
+
+.lg-btn {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 12px 26px;
+  border-radius: 999px;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.012em;
+  transition: transform 200ms cubic-bezier(0.2, 0.8, 0.2, 1), filter 160ms ease, background-color 180ms ease;
+}
+.lg-btn:hover { text-decoration: none; transform: translateY(-1.5px); }
+.lg-btn:active { transform: scale(0.98); -webkit-text-stroke: 0.25px; }
+
+.lg-btn-prominent {
+  background: var(--lg-prominent-bg);
+  color: #ffffff;
+  backdrop-filter: blur(14px) saturate(1.45);
+  -webkit-backdrop-filter: blur(14px) saturate(1.45);
+  box-shadow: var(--lg-prominent-shadow);
+}
+.lg-btn-prominent:hover { filter: brightness(1.07); }
+
+.lg-btn-glass {
+  color: var(--ink);
+}
+.lg-btn-glass:hover { background: var(--lg-bg-hover); }
+
+.meta-line {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 8px 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--soft);
+  font-size: 13px;
+  font-weight: 500;
+}
+.meta-line li {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+}
+.meta-line li + li::before {
+  content: "·";
+  color: var(--faint);
+}
+
+/* ---------- Liquid Glass 交互展示舞台 (借鉴 LiquidUI Stage) ---------- */
+.stage-wrap {
+  padding: 12px 0 28px;
+}
+
+.glass-stage {
+  position: relative;
+  overflow: hidden;
+  border-radius: 28px;
+  padding: 40px 24px;
+  background:
+    radial-gradient(62% 88% at 16% 18%, rgba(255, 114, 56, 0.72), transparent 64%),
+    radial-gradient(58% 84% at 86% 24%, rgba(0, 122, 255, 0.75), transparent 66%),
+    radial-gradient(52% 76% at 54% 94%, rgba(175, 82, 222, 0.56), transparent 68%),
+    linear-gradient(135deg, #161822 0%, #101829 100%);
+  display: grid;
+  place-items: center;
+}
+
+.stage-demo-card {
+  width: min(360px, 100%);
+  border-radius: 26px;
+  padding: 20px 22px;
+  color: #ffffff;
+  background: rgba(28, 30, 38, 0.42);
+  backdrop-filter: blur(22px) saturate(1.75);
+  -webkit-backdrop-filter: blur(22px) saturate(1.75);
+  box-shadow:
+    inset 0 1px 0.75px rgba(255, 255, 255, 0.42),
+    inset 0 -0.75px 0.75px rgba(255, 255, 255, 0.18),
+    0 0 0 0.5px rgba(255, 255, 255, 0.2),
+    0 24px 48px -12px rgba(0, 0, 0, 0.42);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  text-align: left;
+}
+
+.demo-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.demo-title {
+  font-size: 13.5px;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+.demo-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  box-shadow: inset 0 0.75px 0.5px rgba(255, 255, 255, 0.3);
+  font-size: 11px;
+  font-weight: 600;
+  color: #8bf5a8;
+}
+.demo-pill::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #30d158;
+}
+.demo-headline {
+  font-size: 19px;
+  line-height: 1.2;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.demo-sub {
+  margin-top: 3px;
+  font-size: 12.5px;
+  color: rgba(255, 255, 255, 0.78);
+}
+.demo-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  padding-top: 2px;
+}
+.demo-stat-val {
+  display: block;
+  font-size: 18px;
+  line-height: 1.15;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.demo-stat-label {
+  display: block;
+  margin-top: 3px;
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.68);
+}
+.demo-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 38px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(26, 148, 255, 0.9), rgba(0, 122, 255, 0.94));
+  box-shadow: inset 0 1px 0.75px rgba(255, 255, 255, 0.42), 0 8px 18px -4px rgba(0, 122, 255, 0.45);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* ---------- 轻提示 Notice (22px 连续圆角，无粗色边) ---------- */
+.notice {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 16px 20px;
+  border-radius: 22px;
+  background: var(--block);
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--soft);
+}
+.notice strong { color: var(--ink); font-weight: 600; }
+.notice-ico {
+  width: 22px;
+  height: 22px;
+  margin-top: 1px;
+  flex: 0 0 auto;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  background: rgba(255, 149, 0, 0.16);
+  color: var(--lg-warn);
+}
+.notice-info .notice-ico {
+  background: rgba(0, 122, 255, 0.15);
+  color: var(--lg-accent);
+}
+
+/* ---------- 扁平瑞士排版区块 (Whitespace Over Boxes) ---------- */
+section {
+  padding: 56px 0;
+  scroll-margin-top: 86px;
+}
+
+section + section {
+  border-top: 1px solid var(--line);
+}
+
+.sec-head {
+  margin: 0 0 32px;
+}
+.sec-head h2 {
+  margin: 0;
+  font-size: clamp(24px, 3.8vw, 32px);
+  line-height: 1.15;
+  font-weight: 700;
+  letter-spacing: -0.028em;
+}
+.sec-head p {
+  margin: 8px 0 0;
+  max-width: 560px;
+  color: var(--soft);
+  font-size: 15.5px;
+}
+
+/* 扁平 3 列瑞士特性网格（彻底去卡片套娃） */
+.feature-grid {
+  display: grid;
+  gap: 32px 28px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.feature-item {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.feature-ico {
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  background: var(--block);
+  color: var(--ink);
+  margin-bottom: 2px;
+}
+.feature-item h3 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+.feature-item p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.62;
+  color: var(--soft);
+}
+
+/* 扁平序号步骤流 */
+ol.steps {
+  list-style: none;
+  counter-reset: s;
+  margin: 0;
+  padding: 0;
+}
+ol.steps li {
+  counter-increment: s;
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  gap: 12px;
+  padding: 18px 0;
+}
+ol.steps li + li {
+  border-top: 1px solid var(--line);
+}
+ol.steps li::before {
+  content: "0" counter(s);
+  font-size: 14px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--lg-accent);
+  padding-top: 2px;
+}
+ol.steps b {
+  display: block;
+  font-size: 15.5px;
+  font-weight: 600;
+  margin-bottom: 3px;
+}
+ol.steps span {
+  color: var(--soft);
+  font-size: 14.5px;
+}
+
+/* 扁平排版数据表 */
+.sub-heading {
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  margin: 38px 0 14px;
+}
+.sub-heading:first-of-type { margin-top: 0; }
+
+.table-wrap {
+  overflow-x: auto;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14.5px;
+}
+th, td {
+  padding: 13px 12px 13px 0;
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+th {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--faint);
+  padding-top: 0;
+}
+td:first-child {
+  white-space: nowrap;
+  font-weight: 600;
+  padding-right: 20px;
+}
+td.d {
+  font-weight: 400;
+  color: var(--soft);
+}
+.badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 28px;
+  height: 22px;
+  padding: 0 8px;
+  border-radius: 999px;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.b-run { background: #8e8e93; }
+.b-ok { background: #34c759; }
+.b-err { background: #ff3b30; }
+
+/* ---------- FAQ：整块可交互的 Liquid Glass 披露面板 ---------- */
+.faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+details.faq-item {
+  border-radius: 22px;
+  overflow: hidden;
+}
+details.faq-item:not([open]):hover {
+  transform: translateY(-1.5px);
+}
+details.faq-item summary {
+  cursor: pointer;
+  list-style: none;
+  padding: 17px 22px;
+  font-weight: 600;
+  font-size: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+details.faq-item summary::-webkit-details-marker { display: none; }
+.faq-chevron {
+  width: 26px;
+  height: 26px;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  background: var(--lg-item-hover);
+  color: var(--ink);
+  flex: 0 0 auto;
+  transition: transform 220ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+details.faq-item[open] .faq-chevron {
+  transform: rotate(90deg);
+}
+details.faq-item .body {
+  padding: 0 22px 20px;
+  color: var(--soft);
+  font-size: 14.5px;
+  line-height: 1.65;
+  animation: lg-enter 280ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+details.faq-item .body p { margin: 0 0 8px; }
+details.faq-item .body p:last-child { margin: 0; }
+details.faq-item .body b { color: var(--ink); font-weight: 600; }
+
+@keyframes lg-enter {
+  from { opacity: 0; transform: translateY(-5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ---------- 极简页脚 ---------- */
+footer {
+  border-top: 1px solid var(--line);
+  padding: 36px 0 56px;
+  text-align: center;
+  color: var(--faint);
+  font-size: 13px;
+}
+footer .links {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+  font-size: 14px;
+  font-weight: 500;
+}
+footer .links a { color: var(--soft); }
+footer .links a:hover { color: var(--lg-accent); text-decoration: none; }
+
+/* ---------- 响应式适配 ---------- */
+@media (max-width: 760px) {
+  .feature-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 620px) {
+  .topbar { padding: 12px 12px 14px; }
+  .topbar-dock { padding: 4px 5px 4px 12px; }
+  .topbar nav a { padding: 6px 9px; font-size: 13px; }
+  .topbar nav .hide-sm { display: none; }
+  .feature-grid { grid-template-columns: 1fr; gap: 24px; }
+  .hero { padding: 28px 0 24px; }
+  .glass-stage { padding: 26px 16px; border-radius: 24px; }
+  section { padding: 40px 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  [data-lg-specular]::after { display: none; }
+}
 </style>
 </head>
 <body>
+<div class="ambient-field" aria-hidden="true"></div>
 
 <header class="topbar">
-  <div class="wrap">
-    <div class="mark">🔥</div>
-    <div class="name">抖音续火花助手</div>
-    <nav>
+  <div class="lg-surface topbar-dock" data-lg-specular>
+    <a href="#" class="brand-link">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor">
+          <path d="M12.7 2.4c-.3-.5-1-.4-1.2.1C9.5 7.4 5.5 9.8 5.5 14.7A6.5 6.5 0 0 0 12 21.2a6.5 6.5 0 0 0 6.5-6.5c0-3.4-2.1-6.2-4.6-7.8-.5-.3-1.1.1-1 .7.1 1 .1 2.2-.6 3-.6.6-1.6.4-1.8-.4-.4-1.9.7-4.5 2.2-7.8Z" />
+        </svg>
+      </span>
+      <span>抖音续火花助手</span>
+    </a>
+
+    <nav aria-label="主导航">
       <a href="#download">下载</a>
       <a href="#install">安装</a>
       <a href="#usage">使用</a>
       <a href="#faq" class="hide-sm">问答</a>
       <a href="https://github.com/TomShi11/douyin-spark-keeper" target="_blank" rel="noopener" class="hide-sm">GitHub</a>
     </nav>
+
+    <button type="button" id="themeToggle" class="theme-btn" title="切换浅色 / 深色外观" aria-label="切换浅色或深色外观">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+        <path d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.39 5.39 0 0 1-4.4 2.26 5.4 5.4 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1Z" />
+      </svg>
+    </button>
   </div>
 </header>
 
-<div class="hero">
-  <div class="wrap">
-    <div class="logo">🔥</div>
-    <h1>每天自动续火花</h1>
-    <p class="tagline">Microsoft Edge 扩展。开机后在后台静默完成，不抢焦点、不弹窗，同一天绝不重复打扰。</p>
-    <div class="cta" id="download">
-      <a class="btn btn-primary" href="https://github.com/TomShi11/douyin-spark-keeper/releases/latest/download/douyin-spark-keeper.zip">⬇ 下载扩展（约 85 KB）</a>
-      <a class="btn btn-ghost" href="https://github.com/TomShi11/douyin-spark-keeper" target="_blank" rel="noopener">查看源码</a>
-    </div>
-    <ul class="meta">
-      <li>v2.0.5</li><li>Manifest V3</li><li>仅本地运行 · 不上传数据</li><li>MIT 开源</li>
-    </ul>
-  </div>
-</div>
+<main>
+  <div class="hero">
+    <div class="wrap">
+      <div class="lg-surface hero-badge" data-lg-specular aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="34" height="34" fill="currentColor">
+          <path d="M12.7 2.4c-.3-.5-1-.4-1.2.1C9.5 7.4 5.5 9.8 5.5 14.7A6.5 6.5 0 0 0 12 21.2a6.5 6.5 0 0 0 6.5-6.5c0-3.4-2.1-6.2-4.6-7.8-.5-.3-1.1.1-1 .7.1 1 .1 2.2-.6 3-.6.6-1.6.4-1.8-.4-.4-1.9.7-4.5 2.2-7.8Z" />
+        </svg>
+      </div>
+      <h1>每天自动续火花</h1>
+      <p class="tagline">Microsoft Edge / Chrome 扩展。默认启动浏览器立即后台静默执行，也支持每日定时触发，不抢焦点，同一天绝不重复打扰。</p>
 
-<section style="padding-top:8px">
-  <div class="wrap">
-    <div class="note">
-      <span style="font-size:18px;line-height:1.3">⚠️</span>
-      <div><b>本扩展未上架应用商店</b>，需以「开发人员模式」手动加载。下载得到的是 ZIP 压缩包，<b>请解压到一个长期保留的文件夹</b>，Edge 每次启动都要读取它 —— 删掉或移动后扩展会失效。</div>
-    </div>
-  </div>
-</section>
+      <div class="cta" id="download">
+        <a class="lg-btn lg-btn-prominent" data-lg-specular href="https://github.com/TomShi11/douyin-spark-keeper/releases/latest/download/douyin-spark-keeper.zip">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+            <path d="M12 3a1 1 0 0 1 1 1v9.59l2.3-2.3a1 1 0 1 1 1.4 1.42l-4 4a1 1 0 0 1-1.4 0l-4-4a1 1 0 1 1 1.4-1.42l2.3 2.3V4a1 1 0 0 1 1-1ZM5 19a1 1 0 1 1 0-2h14a1 1 0 1 1 0 2H5Z" />
+          </svg>
+          <span>下载扩展（约 90 KB）</span>
+        </a>
+        <a class="lg-surface lg-btn lg-btn-glass" data-lg-specular href="https://github.com/TomShi11/douyin-spark-keeper" target="_blank" rel="noopener">
+          <span>查看源码</span>
+        </a>
+      </div>
 
-<section>
-  <div class="wrap">
-    <div class="sec-head">
-      <h2>它做了什么</h2>
-      <p>抖音火花需要双方每天互发消息才能延续。好友一多，逐个点开发消息就成了负担。</p>
-    </div>
-    <div class="grid">
-      <div class="card"><span class="ico">🕐</span><h3>启动即跑 · 可选定时</h3><p>默认在浏览器启动后立即于后台静默打开抖音私信执行，也可在设置中指定每日固定时间自动触发，全程不抢焦点。</p></div>
-      <div class="card"><span class="ico">🔍</span><h3>自动识别火花</h3><p>滚动扫描完整会话列表（含虚拟列表未渲染部分），识别火花标记与「重燃中」状态。</p></div>
-      <div class="card"><span class="ico">🎯</span><h3>不会发错人</h3><p>以头像指纹认人，点开会话后二次校验身份 —— 列表会因新消息随时重排。</p></div>
-      <div class="card"><span class="ico">🛡️</span><h3>四重防重复</h3><p>每日闸门 → 身份校验 → 读取页面聊天记录 → 失败不重试。宁可漏发，不重复打扰。</p></div>
-      <div class="card"><span class="ico">📋</span><h3>名单可控</h3><p>白名单强制纳入、黑名单永久排除，发送内容、间隔、单次上限均可自定义。</p></div>
-      <div class="card"><span class="ico">🔒</span><h3>数据不出本机</h3><p>配置与日志只存在浏览器本地，无任何外部网络请求，不收集任何信息。</p></div>
+      <ul class="meta-line">
+        <li>v2.0.5</li>
+        <li>Manifest V3</li>
+        <li>仅本地运行 · 不上传数据</li>
+        <li>MIT 开源</li>
+      </ul>
     </div>
   </div>
-</section>
 
-<section id="install">
-  <div class="wrap">
-    <div class="sec-head">
-      <h2>安装步骤</h2>
-      <p>约一分钟完成，只需做一次。</p>
-    </div>
-    <ol class="steps">
-      <li><b>下载并解压</b><span>点上方按钮下载 ZIP，解压到长期保留的目录，例如 <code>D:\Edge扩展\douyin-spark-keeper</code>。解压后文件夹里应能看到 <code>manifest.json</code>。</span></li>
-      <li><b>打开扩展管理页</b><span>在 Edge 地址栏输入 <code>edge://extensions/</code> 回车。</span></li>
-      <li><b>启用开发人员模式</b><span>打开页面左下角的「开发人员模式」开关。</span></li>
-      <li><b>加载扩展</b><span>点击「加载解压缩的扩展」，选择第 1 步解压出的、含 <code>manifest.json</code> 的文件夹。</span></li>
-      <li><b>固定图标并登录抖音</b><span>建议把扩展图标固定到工具栏方便查看状态。确认浏览器已登录抖音网页版、能正常打开私信。</span></li>
-    </ol>
-    <div class="note" style="margin-top:14px;border-left-color:var(--brand)">
-      <span style="font-size:18px;line-height:1.3">🔄</span>
-      <div><b>更新版本时</b>：下载新包覆盖原目录，然后回到 <code>edge://extensions/</code> 点击本扩展的「重新加载」。Edge 运行的是扩展副本，不点重新加载仍会执行旧代码。</div>
-    </div>
-  </div>
-</section>
+  <!-- Liquid Glass 真实折射效果舞台 -->
+  <div class="stage-wrap">
+    <div class="wrap">
+      <div class="glass-stage" aria-label="扩展液态玻璃面板效果预览">
+        <div class="stage-demo-card" data-lg-specular>
+          <div class="demo-top">
+            <span class="demo-title">抖音续火花助手 · 2.0.5</span>
+            <span class="demo-pill">自动运行中</span>
+          </div>
+          <div>
+            <div class="demo-headline">今日检查已完成</div>
+            <div class="demo-sub">已成功向 12 位好友发送火花 · 启动即跑</div>
+          </div>
+          <div class="demo-stats">
+            <div>
+              <span class="demo-stat-val">12</span>
+              <span class="demo-stat-label">今日续火</span>
+            </div>
+            <div>
+              <span class="demo-stat-val">09:00</span>
+              <span class="demo-stat-label">上次执行</span>
+            </div>
+            <div>
+              <span class="demo-stat-val">12 / 3</span>
+              <span class="demo-stat-label">成功 / 跳过</span>
+            </div>
+          </div>
+          <div class="demo-bar">立即执行一次</div>
+        </div>
+      </div>
 
-<section id="usage">
-  <div class="wrap">
-    <div class="sec-head">
-      <h2>使用说明</h2>
-      <p>装好即生效，无需任何配置。下次启动 Edge 时会自动执行一次。</p>
-    </div>
-
-    <h3 style="font-size:15.5px;margin:0 0 10px">图标角标</h3>
-    <div class="tbl">
-      <table>
-        <tr><th style="width:110px">角标</th><th>含义</th></tr>
-        <tr><td><span class="badge b-run">…</span></td><td class="d">任务正在后台执行</td></tr>
-        <tr><td><span class="badge b-ok">12</span></td><td class="d">今日已成功发送的人数</td></tr>
-        <tr><td><span class="badge b-err">!</span></td><td class="d">需要你处理 —— 通常是抖音未登录或触发了安全验证，此时扩展会把标签页切到前台并发通知，一条消息都不会发</td></tr>
-      </table>
-    </div>
-
-    <h3 style="font-size:15.5px;margin:26px 0 10px">点击图标可以做什么</h3>
-    <div class="grid">
-      <div class="card"><h3>查看今日状态</h3><p>是否已执行、成功发送多少人、上次执行时间与异常原因。</p></div>
-      <div class="card"><h3>立即执行一次</h3><p>不想等下次开机，可手动触发；会忽略「今日已完成」标记。</p></div>
-      <div class="card"><h3>翻看执行日志</h3><p>逐条记录每位好友的发送、跳过与失败原因。</p></div>
-    </div>
-
-    <h3 style="font-size:15.5px;margin:26px 0 10px">可配置项（弹窗 → 设置）</h3>
-    <div class="tbl">
-      <table>
-        <tr><th style="width:150px">项目</th><th style="width:170px">默认值</th><th>说明</th></tr>
-        <tr><td>自动执行</td><td class="d">开启</td><td class="d">关闭后仅支持手动触发</td></tr>
-        <tr><td>执行时机</td><td class="d">启动浏览器立即执行</td><td class="d">默认启动即跑；可切换为每日定时执行并自定义时间</td></tr>
-        <tr><td>发送内容</td><td class="d">🔥 火花表情</td><td class="d">可改成其他 emoji 或短语；<b>不要填 <code>[火花]</code></b> 这类方括号写法，抖音会原样显示为文字</td></tr>
-        <tr><td>单次上限</td><td class="d">50 人</td><td class="d">最大 100</td></tr>
-        <tr><td>发送间隔</td><td class="d">2–5 秒随机</td><td class="d">已刻意放缓，不建议调快</td></tr>
-        <tr><td>白 / 黑名单</td><td class="d">空</td><td class="d">白名单强制纳入，黑名单永久排除，支持模糊匹配</td></tr>
-        <tr><td>聊天页地址</td><td class="d"><code>/chat?isPopup=1</code></td><td class="d">失败时自动回退 <code>/chat</code>、<code>/im</code></td></tr>
-      </table>
+      <div class="notice" style="margin-top:20px">
+        <span class="notice-ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor">
+            <path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 5a1.1 1.1 0 0 1 1.1 1.1v4.8a1.1 1.1 0 1 1-2.2 0V8.1A1.1 1.1 0 0 1 12 7Zm0 10.2a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5Z" />
+          </svg>
+        </span>
+        <div><strong>本扩展未上架应用商店</strong>，需以「开发人员模式」手动加载。下载得到的是 ZIP 压缩包，<strong>请解压到一个长期保留的文件夹</strong>，浏览器每次启动都要读取它 —— 删掉或移动后扩展会失效。</div>
+      </div>
     </div>
   </div>
-</section>
 
-<section id="faq">
-  <div class="wrap">
-    <div class="sec-head"><h2>常见问题</h2></div>
+  <section>
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>它做了什么</h2>
+        <p>抖音火花需要双方每天互发消息才能延续。好友一多，逐个点开发消息就成了负担。</p>
+      </div>
+      <div class="feature-grid">
+        <div class="feature-item">
+          <span class="feature-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm1 5a1 1 0 1 0-2 0v5c0 .33.16.64.44.83l3.2 2.13a1 1 0 1 0 1.11-1.66L13 11.46V7Z"/></svg>
+          </span>
+          <h3>启动即跑 · 可选定时</h3>
+          <p>默认在浏览器启动后立即于后台静默打开抖音私信执行，也可在设置中指定每日固定时间自动触发，全程不抢焦点。</p>
+        </div>
+        <div class="feature-item">
+          <span class="feature-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M10.5 3a7.5 7.5 0 1 0 4.65 13.38l4.23 4.24a1 1 0 0 0 1.42-1.42l-4.24-4.23A7.5 7.5 0 0 0 10.5 3Zm0 2a5.5 5.5 0 1 1 0 11 5.5 5.5 0 0 1 0-11Z"/></svg>
+          </span>
+          <h3>自动识别火花</h3>
+          <p>滚动扫描完整会话列表（含虚拟列表未渲染部分），自动识别火花标记与「重燃中」状态。</p>
+        </div>
+        <div class="feature-item">
+          <span class="feature-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 4a6 6 0 1 1 0 12 6 6 0 0 1 0-12Zm0 3a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z"/></svg>
+          </span>
+          <h3>不会发错人</h3>
+          <p>以头像指纹认人，点开会话后二次校验身份 —— 列表因新消息随时重排也不会误发。</p>
+        </div>
+        <div class="feature-item">
+          <span class="feature-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M12 2.2 4 5.6v5.8c0 5.1 3.4 9.7 8 10.8 4.6-1.1 8-5.7 8-10.8V5.6l-8-3.4Zm-1 13.3-3.5-3.5 1.4-1.4 2.1 2.1 4.6-4.6 1.4 1.4-6 6Z"/></svg>
+          </span>
+          <h3>四重防重复</h3>
+          <p>每日闸门 → 身份校验 → 读取页面聊天记录 → 失败不重试。宁可漏发，绝不重复打扰。</p>
+        </div>
+        <div class="feature-item">
+          <span class="feature-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M4 6.25a.75.75 0 0 0 0 1.5h3.15a2.75 2.75 0 0 0 5.2 0H20a.75.75 0 0 0 0-1.5h-7.65a2.75 2.75 0 0 0-5.2 0H4Zm0 10a.75.75 0 0 0 0 1.5h7.65a2.75 2.75 0 0 0 5.2 0H20a.75.75 0 0 0 0-1.5h-3.15a2.75 2.75 0 0 0-5.2 0H4Z"/></svg>
+          </span>
+          <h3>名单与节奏可控</h3>
+          <p>白名单强制纳入、黑名单永久排除，发送内容、执行时间、随机间隔与单次上限均可自定义。</p>
+        </div>
+        <div class="feature-item">
+          <span class="feature-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5Zm-3 8V7a3 3 0 1 1 6 0v3H9Z"/></svg>
+          </span>
+          <h3>数据不出本机</h3>
+          <p>配置与日志只存在浏览器本地，无任何外部网络请求，源码完全公开可审计。</p>
+        </div>
+      </div>
+    </div>
+  </section>
 
-    <details><summary>会给同一个人重复发消息吗？</summary><div class="body">
-      <p>不会。是否已发一律以<b>页面上的实际聊天记录</b>为准，而非本地记录 —— 只要今天你或扩展已经发过消息，就会跳过。</p>
-      <p>此外还有三道保障：自动任务每天只成功执行一次；点开会话后校验头像确认是本人；发送校验失败只记录、绝不重发。</p>
-    </div></details>
+  <section id="install">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>安装步骤</h2>
+        <p>约一分钟完成，只需配置一次。</p>
+      </div>
+      <ol class="steps">
+        <li><div><b>下载并解压</b><span>点上方按钮下载 ZIP，解压到长期保留的目录，例如 <code>D:\Edge扩展\douyin-spark-keeper</code>。解压后文件夹里应能看到 <code>manifest.json</code>。</span></div></li>
+        <li><div><b>打开扩展管理页</b><span>在 Edge 地址栏输入 <code>edge://extensions/</code> 回车（Chrome 输入 <code>chrome://extensions/</code>）。</span></div></li>
+        <li><div><b>启用开发人员模式</b><span>打开扩展管理页中的「开发人员模式」开关。</span></div></li>
+        <li><div><b>加载扩展</b><span>点击「加载解压缩的扩展」，选择第 1 步解压出的、含 <code>manifest.json</code> 的文件夹。</span></div></li>
+        <li><div><b>固定图标并登录抖音</b><span>建议把扩展图标固定到工具栏方便查看状态。确认浏览器已登录抖音网页版、能正常打开私信。</span></div></li>
+      </ol>
 
-    <details><summary>为什么火花还是断了？</summary><div class="body">
-      <p>火花规则由抖音制定，通常要求<b>双方</b>当日均发送消息。扩展只能保证你这一侧发出，对方没回复仍可能中断。</p>
-    </div></details>
+      <div class="notice notice-info" style="margin-top:24px">
+        <span class="notice-ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor">
+            <path d="M17.65 6.35A7.95 7.95 0 0 0 12 4a8 8 0 1 0 7.75 10h-2.1a6 6 0 1 1-1.42-6.23L13 11h7V4l-2.35 2.35Z" />
+          </svg>
+        </span>
+        <div><strong>更新版本时</strong>：下载新包覆盖原目录，然后回到 <code>edge://extensions/</code> 点击本扩展的「重新加载」。浏览器运行的是扩展副本，不点重新加载仍会执行旧代码。</div>
+      </div>
+    </div>
+  </section>
 
-    <details><summary>会不会触发风控？</summary><div class="body">
-      <p>扩展只做和你手动操作完全一样的事：打开会话、输入文字、按回车。默认间隔 2–5 秒且每人每天仅一条，不建议调快。使用自动化操作的风险请自行评估。</p>
-    </div></details>
+  <section id="usage">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>使用说明</h2>
+        <p>装好即生效，无需任何配置。下次启动浏览器时会自动立即执行一次。</p>
+      </div>
 
-    <details><summary>我自己在刷抖音时它会乱点吗？</summary><div class="body">
-      <p>不会。内容脚本默认完全被动，只有收到后台任务指令时才会操作页面。</p>
-    </div></details>
+      <h3 class="sub-heading">图标角标</h3>
+      <div class="table-wrap">
+        <table>
+          <tr><th style="width:110px">角标</th><th>含义</th></tr>
+          <tr><td><span class="badge b-run">…</span></td><td class="d">任务正在后台执行</td></tr>
+          <tr><td><span class="badge b-ok">12</span></td><td class="d">今日已成功发送的人数</td></tr>
+          <tr><td><span class="badge b-err">!</span></td><td class="d">需要你处理 —— 通常是抖音未登录或触发了安全验证，此时扩展会把标签页切到前台并发通知，一条消息都不会发</td></tr>
+        </table>
+      </div>
 
-    <details><summary>数据会上传吗？</summary><div class="body">
-      <p>不会。配置与日志仅保存在你的浏览器本地存储中，扩展没有任何对外通信代码，源码完全公开可审计。</p>
-    </div></details>
+      <h3 class="sub-heading">点击图标可以做什么</h3>
+      <div class="feature-grid">
+        <div class="feature-item">
+          <h3>查看今日状态</h3>
+          <p>一眼了解是否已执行、成功发送多少人、上次执行时间与当前定时模式。</p>
+        </div>
+        <div class="feature-item">
+          <h3>立即执行一次</h3>
+          <p>不想等下次启动或定时点，可手动触发；会忽略「今日已完成」标记。</p>
+        </div>
+        <div class="feature-item">
+          <h3>翻看执行日志</h3>
+          <p>逐条记录每位好友的发送、跳过与失败原因，支持随时清空。</p>
+        </div>
+      </div>
 
-    <details><summary>抖音改版后不工作了怎么办？</summary><div class="body">
-      <p>识别逻辑集中在一个文件里，并支持在设置页用 JSON 覆盖，无需改代码。例如会话列表类名变了：</p>
-      <p><code>{ "conversationList": { "css": [".新的类名"] } }</code></p>
-      <p>也可以到 <a href="https://github.com/TomShi11/douyin-spark-keeper/issues" target="_blank" rel="noopener">GitHub Issues</a> 反馈，或直接更新到最新版本。</p>
-    </div></details>
+      <h3 class="sub-heading">可配置项（弹窗 → 偏好设置）</h3>
+      <div class="table-wrap">
+        <table>
+          <tr><th style="width:140px">项目</th><th style="width:180px">默认值</th><th>说明</th></tr>
+          <tr><td>自动执行</td><td class="d">开启</td><td class="d">关闭后仅支持手动触发</td></tr>
+          <tr><td>执行时机</td><td class="d">启动浏览器立即执行</td><td class="d">默认启动即跑；可切换为每日定时执行并自定义时刻（如 <code>09:00</code>）</td></tr>
+          <tr><td>发送内容</td><td class="d">🔥 火花表情</td><td class="d">可改成其他 emoji 或短语；<b>不要填 <code>[火花]</code></b> 这类方括号写法，抖音会原样显示为文字</td></tr>
+          <tr><td>单次上限</td><td class="d">50 人</td><td class="d">最大 100</td></tr>
+          <tr><td>发送间隔</td><td class="d">2–5 秒随机</td><td class="d">已刻意放缓，不建议调快</td></tr>
+          <tr><td>白 / 黑名单</td><td class="d">空</td><td class="d">白名单强制纳入，黑名单永久排除，支持模糊匹配</td></tr>
+          <tr><td>聊天页地址</td><td class="d"><code>/chat?isPopup=1</code></td><td class="d">失败时自动回退 <code>/chat</code>、<code>/im</code></td></tr>
+        </table>
+      </div>
+    </div>
+  </section>
 
-    <details><summary>能在 Chrome 上用吗？</summary><div class="body">
-      <p>可以。扩展基于 Manifest V3，Chrome 114+ 用同样方式在 <code>chrome://extensions/</code> 加载即可，但主要在 Edge 上测试。</p>
-    </div></details>
-  </div>
-</section>
+  <section id="faq">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>常见问题</h2>
+        <p>关于幂等防重复、风控、隐私与抖音改版容灾的详细解答。</p>
+      </div>
+
+      <div class="faq-list">
+        <details class="lg-surface faq-item" data-lg-specular>
+          <summary><span>会给同一个人重复发消息吗？</span><span class="faq-chevron" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M9.3 6.3a1 1 0 0 1 1.4 0l5 5a1 1 0 0 1 0 1.4l-5 5a1 1 0 0 1-1.4-1.4L13.58 12 9.3 7.7a1 1 0 0 1 0-1.4Z"/></svg></span></summary>
+          <div class="body">
+            <p>不会。是否已发一律以<b>页面上的实际聊天记录</b>为准，而非本地记录 —— 只要今天你或扩展已经发过消息，就会跳过。</p>
+            <p>此外还有三道保障：自动任务每天只成功执行一次；点开会话后校验头像确认是本人；发送校验失败只记录、绝不重发。</p>
+          </div>
+        </details>
+
+        <details class="lg-surface faq-item" data-lg-specular>
+          <summary><span>为什么火花还是断了？</span><span class="faq-chevron" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M9.3 6.3a1 1 0 0 1 1.4 0l5 5a1 1 0 0 1 0 1.4l-5 5a1 1 0 0 1-1.4-1.4L13.58 12 9.3 7.7a1 1 0 0 1 0-1.4Z"/></svg></span></summary>
+          <div class="body">
+            <p>火花规则由抖音制定，通常要求<b>双方</b>当日均发送消息。扩展只能保证你这一侧发出，对方没回复仍可能中断。</p>
+          </div>
+        </details>
+
+        <details class="lg-surface faq-item" data-lg-specular>
+          <summary><span>会不会触发风控？</span><span class="faq-chevron" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M9.3 6.3a1 1 0 0 1 1.4 0l5 5a1 1 0 0 1 0 1.4l-5 5a1 1 0 0 1-1.4-1.4L13.58 12 9.3 7.7a1 1 0 0 1 0-1.4Z"/></svg></span></summary>
+          <div class="body">
+            <p>扩展只做和你手动操作完全一样的事：打开会话、输入文字、按回车。默认间隔 2–5 秒且每人每天仅一条，不建议调快。使用自动化操作的风险请自行评估。</p>
+          </div>
+        </details>
+
+        <details class="lg-surface faq-item" data-lg-specular>
+          <summary><span>我自己在刷抖音时它会乱点吗？</span><span class="faq-chevron" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M9.3 6.3a1 1 0 0 1 1.4 0l5 5a1 1 0 0 1 0 1.4l-5 5a1 1 0 0 1-1.4-1.4L13.58 12 9.3 7.7a1 1 0 0 1 0-1.4Z"/></svg></span></summary>
+          <div class="body">
+            <p>不会。内容脚本默认完全被动，只有收到后台任务指令时才会操作页面。</p>
+          </div>
+        </details>
+
+        <details class="lg-surface faq-item" data-lg-specular>
+          <summary><span>数据会上传吗？</span><span class="faq-chevron" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M9.3 6.3a1 1 0 0 1 1.4 0l5 5a1 1 0 0 1 0 1.4l-5 5a1 1 0 0 1-1.4-1.4L13.58 12 9.3 7.7a1 1 0 0 1 0-1.4Z"/></svg></span></summary>
+          <div class="body">
+            <p>不会。配置与日志仅保存在你的浏览器本地存储中，扩展没有任何对外通信代码，源码完全公开可审计。</p>
+          </div>
+        </details>
+
+        <details class="lg-surface faq-item" data-lg-specular>
+          <summary><span>抖音改版后不工作了怎么办？</span><span class="faq-chevron" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M9.3 6.3a1 1 0 0 1 1.4 0l5 5a1 1 0 0 1 0 1.4l-5 5a1 1 0 0 1-1.4-1.4L13.58 12 9.3 7.7a1 1 0 0 1 0-1.4Z"/></svg></span></summary>
+          <div class="body">
+            <p>识别逻辑集中在一个文件里，并支持在设置页「高级」中用 JSON 覆盖，无需改代码。例如会话列表类名变了：</p>
+            <p><code>{ "conversationList": { "css": [".新的类名"] } }</code></p>
+            <p>也可以到 <a href="https://github.com/TomShi11/douyin-spark-keeper/issues" target="_blank" rel="noopener">GitHub Issues</a> 反馈，或直接更新到最新版本。</p>
+          </div>
+        </details>
+
+        <details class="lg-surface faq-item" data-lg-specular>
+          <summary><span>能在 Chrome 上用吗？</span><span class="faq-chevron" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M9.3 6.3a1 1 0 0 1 1.4 0l5 5a1 1 0 0 1 0 1.4l-5 5a1 1 0 0 1-1.4-1.4L13.58 12 9.3 7.7a1 1 0 0 1 0-1.4Z"/></svg></span></summary>
+          <div class="body">
+            <p>可以。扩展基于 Manifest V3，Chrome 114+ 用同样方式在 <code>chrome://extensions/</code> 加载即可，主要在 Edge 上测试。</p>
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+</main>
 
 <footer>
   <div class="wrap">
@@ -332,5 +1102,36 @@ footer .links{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin
   </div>
 </footer>
 
+<script>
+// 指针跟随液态镜面高光 (LiquidUI Specular Rim)
+document.querySelectorAll('[data-lg-specular]').forEach(function (el) {
+  el.addEventListener('pointermove', function (event) {
+    var rect = el.getBoundingClientRect();
+    el.style.setProperty('--lg-mx', (event.clientX - rect.left) + 'px');
+    el.style.setProperty('--lg-my', (event.clientY - rect.top) + 'px');
+  });
+});
+
+// 轻量浅色 / 深色外观切换（默认跟随系统 prefers-color-scheme）
+(function () {
+  var root = document.documentElement;
+  var btn = document.getElementById('themeToggle');
+  if (!btn) return;
+  var saved = null;
+  try { saved = localStorage.getItem('dsk-site-theme'); } catch (e) {}
+  if (saved === 'light' || saved === 'dark') {
+    root.setAttribute('data-theme', saved);
+  }
+  btn.addEventListener('click', function () {
+    var current = root.getAttribute('data-theme');
+    if (!current) {
+      current = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    }
+    var next = current === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('dsk-site-theme', next); } catch (e) {}
+  });
+})();
+</script>
 </body>
 </html>
