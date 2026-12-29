@@ -3,293 +3,410 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>抖音续火花助手 · 下载与使用说明</title>
-<meta name="description" content="抖音续火花助手 —— 每天自动为抖音好友续火花的 Microsoft Edge / Chrome 扩展。默认启动浏览器立即静默执行，可选每日定时，不抢焦点，同一天不重复发送。">
-<meta name="theme-color" content="#f5f7fb" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#07080d" media="(prefers-color-scheme: dark)">
+<title>抖音续火花助手：下载与使用说明</title>
+<meta name="description" content="每天自动为抖音好友续火花的 Edge 与 Chrome 扩展。默认启动浏览器立即后台静默执行，可选每日定时，依据真实聊天记录绝不重复发送。">
 <link rel="icon" href="icon.png">
 <meta property="og:title" content="抖音续火花助手">
 <meta property="og:description" content="每天自动为抖音好友续火花的浏览器扩展，默认启动即跑、可选每日定时，后台静默执行。">
 <meta property="og:image" content="icon.png">
+<script>
+try{var t=localStorage.getItem('dsk-site-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}
+</script>
 <style>
-/* Liquid Glass / Clear Optical Translucent Design System — Landing Page */
+/* Liquid Glass × Hallmark Neutral Optical System — Landing Page
+ * Zero purple/cyan/neon glows; OKLCH tokenized neutrals; GPU-only motion. */
 :root {
   color-scheme: light dark;
 
-  --page: #f5f7fb;
-  --ink: #0a0a0d;
-  --soft: rgba(15, 18, 28, 0.62);
-  --faint: rgba(15, 18, 28, 0.38);
-  --line: rgba(15, 18, 28, 0.085);
-  --block: rgba(255, 255, 255, 0.44);
+  --color-paper: oklch(96.8% 0.004 250);
+  --color-paper-2: oklch(93.6% 0.005 250);
+  --color-ink: oklch(18% 0.012 250);
+  --color-ink-2: oklch(38% 0.012 250);
+  --color-muted: oklch(52% 0.01 250);
+  --color-rule: oklch(85% 0.008 250);
+  --color-block: oklch(100% 0 0 / 0.48);
 
-  --lg-accent: #007aff;
-  --lg-spark: #ff5a26;
-  --lg-ok: #178038;
-  --lg-ok-dot: #34c759;
-  --lg-warn: #b35f00;
-  --lg-err: #d70015;
+  --color-accent: oklch(54% 0.16 252);
+  --color-accent-ink: oklch(98.5% 0.003 250);
+  --color-accent-soft: oklch(54% 0.16 252 / 0.12);
+  --color-focus: oklch(52% 0.18 252);
 
-  /* Clear Optical Liquid Glass Tokens (Light — 清透玻璃、低白雾、强边缘折光) */
-  --lg-bg: linear-gradient(
-    155deg,
-    rgba(255, 255, 255, 0.54) 0%,
-    rgba(255, 255, 255, 0.2) 52%,
-    rgba(255, 255, 255, 0.38) 100%
+  --color-ok: oklch(48% 0.14 148);
+  --color-ok-dot: oklch(64% 0.17 148);
+  --color-warn: oklch(53% 0.14 68);
+  --color-warn-soft: oklch(72% 0.16 70 / 0.14);
+  --color-err: oklch(52% 0.19 25);
+  --color-spark: oklch(58% 0.17 36);
+  --color-spark-soft: oklch(58% 0.17 36 / 0.12);
+
+  /* Neutral architectural daylight lightfall + subtle reference grid (zero neon/purple/cyan) */
+  --daylight-veil: linear-gradient(
+    144deg,
+    oklch(100% 0 0 / 0.72) 0%,
+    oklch(96.8% 0.004 250 / 0) 46%,
+    oklch(87% 0.009 250 / 0.34) 100%
   );
-  --lg-bg-hover: linear-gradient(
-    155deg,
-    rgba(255, 255, 255, 0.68) 0%,
-    rgba(255, 255, 255, 0.32) 52%,
-    rgba(255, 255, 255, 0.5) 100%
+  --daylight-grid: oklch(22% 0.01 250 / 0.032);
+  --stage-backdrop: linear-gradient(
+    140deg,
+    oklch(90.5% 0.008 250) 0%,
+    oklch(95.5% 0.004 250) 48%,
+    oklch(85.5% 0.01 250) 100%
   );
-  --lg-rim: linear-gradient(
+  --stage-beam: linear-gradient(
+    126deg,
+    oklch(100% 0 0 / 0.78) 0%,
+    oklch(100% 0 0 / 0.05) 38%,
+    oklch(100% 0 0 / 0) 62%,
+    oklch(100% 0 0 / 0.36) 100%
+  );
+  --stage-grid: oklch(20% 0.01 250 / 0.07);
+
+  /* Clear Optical Liquid Glass Tokens (Light) */
+  --glass-bg: linear-gradient(
+    152deg,
+    oklch(100% 0 0 / 0.52) 0%,
+    oklch(99% 0.002 250 / 0.18) 54%,
+    oklch(100% 0 0 / 0.36) 100%
+  );
+  --glass-bg-hover: linear-gradient(
+    152deg,
+    oklch(100% 0 0 / 0.66) 0%,
+    oklch(99% 0.002 250 / 0.30) 54%,
+    oklch(100% 0 0 / 0.48) 100%
+  );
+  --glass-rim: linear-gradient(
     135deg,
-    rgba(255, 255, 255, 0.96) 0%,
-    rgba(255, 255, 255, 0.3) 34%,
-    rgba(255, 255, 255, 0.1) 64%,
-    rgba(255, 255, 255, 0.66) 100%
+    oklch(100% 0 0 / 0.96) 0%,
+    oklch(100% 0 0 / 0.28) 36%,
+    oklch(100% 0 0 / 0.08) 64%,
+    oklch(100% 0 0 / 0.64) 100%
   );
-  --lg-blur: blur(20px) saturate(1.95) contrast(1.03) brightness(1.03);
-  --lg-shadow:
-    inset 0 1px 1px rgba(255, 255, 255, 0.84),
-    inset 0 -1px 1.5px rgba(15, 23, 42, 0.05),
-    0 0 0 0.5px rgba(15, 23, 42, 0.08),
-    0 12px 28px -6px rgba(15, 23, 42, 0.12),
-    0 2px 6px -1px rgba(15, 23, 42, 0.05);
+  --glass-blur: blur(20px) saturate(1.42) contrast(1.02);
+  --glass-shadow:
+    inset 0 1px 0.75px oklch(100% 0 0 / 0.88),
+    inset 0 -1px 1px oklch(22% 0.01 250 / 0.06),
+    0 0 0 0.5px oklch(22% 0.01 250 / 0.11),
+    0 12px 26px -8px oklch(22% 0.014 250 / 0.14),
+    0 2px 5px -1px oklch(22% 0.01 250 / 0.06);
 
-  /* Tinted Clear Water-Drop Glass (蓝宝石透明水珠主按钮) */
-  --lg-prominent-bg: linear-gradient(
+  --glass-primary-bg: linear-gradient(
     165deg,
-    rgba(46, 158, 255, 0.78) 0%,
-    rgba(0, 118, 255, 0.64) 52%,
-    rgba(0, 102, 240, 0.8) 100%
+    oklch(59% 0.16 252 / 0.84) 0%,
+    oklch(52% 0.17 252 / 0.76) 54%,
+    oklch(48% 0.17 252 / 0.86) 100%
   );
-  --lg-prominent-rim: linear-gradient(
+  --glass-primary-rim: linear-gradient(
     135deg,
-    rgba(255, 255, 255, 0.88) 0%,
-    rgba(195, 228, 255, 0.34) 38%,
-    rgba(255, 255, 255, 0.12) 66%,
-    rgba(165, 214, 255, 0.62) 100%
+    oklch(100% 0 0 / 0.80) 0%,
+    oklch(90% 0.04 252 / 0.28) 40%,
+    oklch(100% 0 0 / 0.10) 68%,
+    oklch(88% 0.05 252 / 0.48) 100%
   );
-  --lg-prominent-shadow:
-    inset 0 1.5px 1.5px rgba(255, 255, 255, 0.58),
-    inset 0 -1.5px 2px rgba(0, 48, 140, 0.24),
-    0 0 0 0.5px rgba(0, 102, 235, 0.24),
-    0 14px 30px -6px rgba(0, 122, 255, 0.44);
+  --glass-primary-shadow:
+    inset 0 1.25px 1px oklch(100% 0 0 / 0.52),
+    inset 0 -1.25px 1.5px oklch(24% 0.08 252 / 0.24),
+    0 0 0 0.5px oklch(44% 0.15 252 / 0.34),
+    0 12px 24px -6px oklch(48% 0.15 252 / 0.30);
 
-  --lg-item-hover: rgba(255, 255, 255, 0.46);
-  --lg-item-active: rgba(255, 255, 255, 0.66);
-  --lg-specular-color: rgba(255, 255, 255, 0.84);
+  --glass-item-hover: oklch(22% 0.01 250 / 0.06);
+  --glass-item-active: oklch(22% 0.01 250 / 0.11);
+  --glass-specular: oklch(100% 0 0 / 0.74);
+  --glass-icon-rim: inset 0 1px 0.5px oklch(100% 0 0 / 0.55);
+  --glass-top-fade: linear-gradient(
+    to bottom,
+    oklch(96.8% 0.004 250 / 0.70) 0%,
+    oklch(96.8% 0.004 250 / 0.20) 60%,
+    oklch(96.8% 0.004 250 / 0) 100%
+  );
+  --badge-run: oklch(54% 0.01 250);
+  --badge-ok: oklch(54% 0.15 148);
+  --badge-err: oklch(54% 0.19 25);
+  --badge-ink: oklch(99% 0.002 250);
+  --mask-solid: oklch(0% 0 0);
 
-  --ambient-a: rgba(255, 112, 54, 0.28);
-  --ambient-b: rgba(0, 128, 255, 0.26);
-  --ambient-c: rgba(168, 85, 247, 0.18);
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 18px;
+  --space-5: 28px;
+  --space-6: 48px;
+  --space-7: 84px;
 
-  --font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "PingFang SC", "Hiragino Sans GB", "Segoe UI", "Microsoft YaHei", system-ui, sans-serif;
+  --radius-sm: 8px;
+  --radius-md: 20px;
+  --radius-lg: 26px;
+  --radius-pill: 999px;
+
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "PingFang SC", "Hiragino Sans GB", "Segoe UI", "Microsoft YaHei", system-ui, sans-serif;
   --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     color-scheme: dark;
-    --page: #07080d;
-    --ink: #ffffff;
-    --soft: rgba(240, 244, 255, 0.66);
-    --faint: rgba(240, 244, 255, 0.38);
-    --line: rgba(255, 255, 255, 0.11);
-    --block: rgba(255, 255, 255, 0.06);
+    --color-paper: oklch(14% 0.008 250);
+    --color-paper-2: oklch(17.5% 0.009 250);
+    --color-ink: oklch(94% 0.006 250);
+    --color-ink-2: oklch(74% 0.008 250);
+    --color-muted: oklch(58% 0.008 250);
+    --color-rule: oklch(29% 0.01 250);
+    --color-block: oklch(100% 0 0 / 0.055);
 
-    --lg-accent: #1a90ff;
-    --lg-spark: #ff824d;
-    --lg-ok: #34d363;
-    --lg-ok-dot: #30d158;
-    --lg-warn: #ffd60a;
-    --lg-err: #ff6961;
+    --color-accent: oklch(64% 0.14 252);
+    --color-accent-ink: oklch(99% 0.003 250);
+    --color-accent-soft: oklch(64% 0.14 252 / 0.18);
+    --color-focus: oklch(68% 0.15 252);
 
-    --lg-bg: linear-gradient(
-      155deg,
-      rgba(255, 255, 255, 0.15) 0%,
-      rgba(255, 255, 255, 0.045) 52%,
-      rgba(255, 255, 255, 0.1) 100%
+    --color-ok: oklch(72% 0.14 148);
+    --color-ok-dot: oklch(72% 0.15 148);
+    --color-warn: oklch(78% 0.13 74);
+    --color-warn-soft: oklch(78% 0.13 74 / 0.15);
+    --color-err: oklch(70% 0.16 24);
+    --color-spark: oklch(70% 0.15 38);
+    --color-spark-soft: oklch(70% 0.15 38 / 0.16);
+
+    --daylight-veil: linear-gradient(
+      144deg,
+      oklch(26% 0.012 250 / 0.56) 0%,
+      oklch(14% 0.008 250 / 0) 48%,
+      oklch(9% 0.006 250 / 0.48) 100%
     );
-    --lg-bg-hover: linear-gradient(
-      155deg,
-      rgba(255, 255, 255, 0.22) 0%,
-      rgba(255, 255, 255, 0.08) 52%,
-      rgba(255, 255, 255, 0.15) 100%
+    --daylight-grid: oklch(94% 0.006 250 / 0.036);
+    --stage-backdrop: linear-gradient(
+      140deg,
+      oklch(21% 0.01 250) 0%,
+      oklch(15% 0.008 250) 50%,
+      oklch(23% 0.011 250) 100%
     );
-    --lg-rim: linear-gradient(
+    --stage-beam: linear-gradient(
+      126deg,
+      oklch(100% 0 0 / 0.16) 0%,
+      oklch(100% 0 0 / 0.02) 38%,
+      oklch(100% 0 0 / 0) 62%,
+      oklch(100% 0 0 / 0.09) 100%
+    );
+    --stage-grid: oklch(94% 0.006 250 / 0.07);
+
+    --glass-bg: linear-gradient(
+      152deg,
+      oklch(100% 0 0 / 0.12) 0%,
+      oklch(100% 0 0 / 0.04) 54%,
+      oklch(100% 0 0 / 0.08) 100%
+    );
+    --glass-bg-hover: linear-gradient(
+      152deg,
+      oklch(100% 0 0 / 0.18) 0%,
+      oklch(100% 0 0 / 0.07) 54%,
+      oklch(100% 0 0 / 0.12) 100%
+    );
+    --glass-rim: linear-gradient(
       135deg,
-      rgba(255, 255, 255, 0.48) 0%,
-      rgba(255, 255, 255, 0.14) 35%,
-      rgba(255, 255, 255, 0.05) 65%,
-      rgba(255, 255, 255, 0.28) 100%
+      oklch(100% 0 0 / 0.42) 0%,
+      oklch(100% 0 0 / 0.12) 36%,
+      oklch(100% 0 0 / 0.04) 64%,
+      oklch(100% 0 0 / 0.24) 100%
     );
-    --lg-blur: blur(22px) saturate(1.95) brightness(1.08);
-    --lg-shadow:
-      inset 0 1px 0.75px rgba(255, 255, 255, 0.26),
-      inset 0 -1px 1px rgba(0, 0, 0, 0.26),
-      0 0 0 0.5px rgba(0, 0, 0, 0.45),
-      0 14px 34px -6px rgba(0, 0, 0, 0.58);
+    --glass-blur: blur(22px) saturate(1.4) brightness(1.06);
+    --glass-shadow:
+      inset 0 1px 0.75px oklch(100% 0 0 / 0.22),
+      inset 0 -1px 1px oklch(0% 0 0 / 0.28),
+      0 0 0 0.5px oklch(0% 0 0 / 0.42),
+      0 12px 28px -8px oklch(0% 0 0 / 0.48);
 
-    --lg-prominent-bg: linear-gradient(
+    --glass-primary-bg: linear-gradient(
       165deg,
-      rgba(42, 156, 255, 0.72) 0%,
-      rgba(10, 126, 255, 0.58) 52%,
-      rgba(10, 114, 245, 0.74) 100%
+      oklch(65% 0.14 252 / 0.80) 0%,
+      oklch(58% 0.15 252 / 0.70) 54%,
+      oklch(54% 0.15 252 / 0.82) 100%
     );
-    --lg-prominent-rim: linear-gradient(
+    --glass-primary-rim: linear-gradient(
       135deg,
-      rgba(255, 255, 255, 0.68) 0%,
-      rgba(155, 212, 255, 0.24) 38%,
-      rgba(255, 255, 255, 0.08) 66%,
-      rgba(120, 195, 255, 0.44) 100%
+      oklch(100% 0 0 / 0.56) 0%,
+      oklch(86% 0.04 252 / 0.20) 40%,
+      oklch(100% 0 0 / 0.06) 68%,
+      oklch(82% 0.05 252 / 0.36) 100%
     );
-    --lg-prominent-shadow:
-      inset 0 1.25px 1px rgba(255, 255, 255, 0.46),
-      inset 0 -1.5px 2px rgba(0, 32, 100, 0.36),
-      0 0 0 0.5px rgba(64, 160, 255, 0.3),
-      0 14px 30px -4px rgba(10, 132, 255, 0.48);
+    --glass-primary-shadow:
+      inset 0 1px 0.75px oklch(100% 0 0 / 0.36),
+      inset 0 -1.25px 1.5px oklch(18% 0.06 252 / 0.36),
+      0 0 0 0.5px oklch(68% 0.12 252 / 0.28),
+      0 12px 24px -6px oklch(0% 0 0 / 0.5);
 
-    --lg-item-hover: rgba(255, 255, 255, 0.12);
-    --lg-item-active: rgba(255, 255, 255, 0.2);
-    --lg-specular-color: rgba(255, 255, 255, 0.28);
-
-    --ambient-a: rgba(255, 112, 54, 0.32);
-    --ambient-b: rgba(10, 136, 255, 0.32);
-    --ambient-c: rgba(191, 90, 242, 0.22);
+    --glass-item-hover: oklch(100% 0 0 / 0.10);
+    --glass-item-active: oklch(100% 0 0 / 0.16);
+    --glass-specular: oklch(100% 0 0 / 0.22);
+    --glass-icon-rim: inset 0 1px 0.5px oklch(100% 0 0 / 0.2);
+    --glass-top-fade: linear-gradient(
+      to bottom,
+      oklch(14% 0.008 250 / 0.74) 0%,
+      oklch(14% 0.008 250 / 0.22) 60%,
+      oklch(14% 0.008 250 / 0) 100%
+    );
   }
 }
 
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --page: #07080d;
-  --ink: #ffffff;
-  --soft: rgba(240, 244, 255, 0.66);
-  --faint: rgba(240, 244, 255, 0.38);
-  --line: rgba(255, 255, 255, 0.11);
-  --block: rgba(255, 255, 255, 0.06);
+  --color-paper: oklch(14% 0.008 250);
+  --color-paper-2: oklch(17.5% 0.009 250);
+  --color-ink: oklch(94% 0.006 250);
+  --color-ink-2: oklch(74% 0.008 250);
+  --color-muted: oklch(58% 0.008 250);
+  --color-rule: oklch(29% 0.01 250);
+  --color-block: oklch(100% 0 0 / 0.055);
 
-  --lg-accent: #1a90ff;
-  --lg-spark: #ff824d;
-  --lg-ok: #34d363;
-  --lg-ok-dot: #30d158;
-  --lg-warn: #ffd60a;
-  --lg-err: #ff6961;
+  --color-accent: oklch(64% 0.14 252);
+  --color-accent-ink: oklch(99% 0.003 250);
+  --color-accent-soft: oklch(64% 0.14 252 / 0.18);
+  --color-focus: oklch(68% 0.15 252);
 
-  --lg-bg: linear-gradient(
-    155deg,
-    rgba(255, 255, 255, 0.15) 0%,
-    rgba(255, 255, 255, 0.045) 52%,
-    rgba(255, 255, 255, 0.1) 100%
+  --color-ok: oklch(72% 0.14 148);
+  --color-ok-dot: oklch(72% 0.15 148);
+  --color-warn: oklch(78% 0.13 74);
+  --color-warn-soft: oklch(78% 0.13 74 / 0.15);
+  --color-err: oklch(70% 0.16 24);
+  --color-spark: oklch(70% 0.15 38);
+  --color-spark-soft: oklch(70% 0.15 38 / 0.16);
+
+  --daylight-veil: linear-gradient(
+    144deg,
+    oklch(26% 0.012 250 / 0.56) 0%,
+    oklch(14% 0.008 250 / 0) 48%,
+    oklch(9% 0.006 250 / 0.48) 100%
   );
-  --lg-bg-hover: linear-gradient(
-    155deg,
-    rgba(255, 255, 255, 0.22) 0%,
-    rgba(255, 255, 255, 0.08) 52%,
-    rgba(255, 255, 255, 0.15) 100%
+  --daylight-grid: oklch(94% 0.006 250 / 0.036);
+  --stage-backdrop: linear-gradient(
+    140deg,
+    oklch(21% 0.01 250) 0%,
+    oklch(15% 0.008 250) 50%,
+    oklch(23% 0.011 250) 100%
   );
-  --lg-rim: linear-gradient(
+  --stage-beam: linear-gradient(
+    126deg,
+    oklch(100% 0 0 / 0.16) 0%,
+    oklch(100% 0 0 / 0.02) 38%,
+    oklch(100% 0 0 / 0) 62%,
+    oklch(100% 0 0 / 0.09) 100%
+  );
+  --stage-grid: oklch(94% 0.006 250 / 0.07);
+
+  --glass-bg: linear-gradient(
+    152deg,
+    oklch(100% 0 0 / 0.12) 0%,
+    oklch(100% 0 0 / 0.04) 54%,
+    oklch(100% 0 0 / 0.08) 100%
+  );
+  --glass-bg-hover: linear-gradient(
+    152deg,
+    oklch(100% 0 0 / 0.18) 0%,
+    oklch(100% 0 0 / 0.07) 54%,
+    oklch(100% 0 0 / 0.12) 100%
+  );
+  --glass-rim: linear-gradient(
     135deg,
-    rgba(255, 255, 255, 0.48) 0%,
-    rgba(255, 255, 255, 0.14) 35%,
-    rgba(255, 255, 255, 0.05) 65%,
-    rgba(255, 255, 255, 0.28) 100%
+    oklch(100% 0 0 / 0.42) 0%,
+    oklch(100% 0 0 / 0.12) 36%,
+    oklch(100% 0 0 / 0.04) 64%,
+    oklch(100% 0 0 / 0.24) 100%
   );
-  --lg-blur: blur(22px) saturate(1.95) brightness(1.08);
-  --lg-shadow:
-    inset 0 1px 0.75px rgba(255, 255, 255, 0.26),
-    inset 0 -1px 1px rgba(0, 0, 0, 0.26),
-    0 0 0 0.5px rgba(0, 0, 0, 0.45),
-    0 14px 34px -6px rgba(0, 0, 0, 0.58);
+  --glass-blur: blur(22px) saturate(1.4) brightness(1.06);
+  --glass-shadow:
+    inset 0 1px 0.75px oklch(100% 0 0 / 0.22),
+    inset 0 -1px 1px oklch(0% 0 0 / 0.28),
+    0 0 0 0.5px oklch(0% 0 0 / 0.42),
+    0 12px 28px -8px oklch(0% 0 0 / 0.48);
 
-  --lg-prominent-bg: linear-gradient(
+  --glass-primary-bg: linear-gradient(
     165deg,
-    rgba(42, 156, 255, 0.72) 0%,
-    rgba(10, 126, 255, 0.58) 52%,
-    rgba(10, 114, 245, 0.74) 100%
+    oklch(65% 0.14 252 / 0.80) 0%,
+    oklch(58% 0.15 252 / 0.70) 54%,
+    oklch(54% 0.15 252 / 0.82) 100%
   );
-  --lg-prominent-rim: linear-gradient(
+  --glass-primary-rim: linear-gradient(
     135deg,
-    rgba(255, 255, 255, 0.68) 0%,
-    rgba(155, 212, 255, 0.24) 38%,
-    rgba(255, 255, 255, 0.08) 66%,
-    rgba(120, 195, 255, 0.44) 100%
+    oklch(100% 0 0 / 0.56) 0%,
+    oklch(86% 0.04 252 / 0.20) 40%,
+    oklch(100% 0 0 / 0.06) 68%,
+    oklch(82% 0.05 252 / 0.36) 100%
   );
-  --lg-prominent-shadow:
-    inset 0 1.25px 1px rgba(255, 255, 255, 0.46),
-    inset 0 -1.5px 2px rgba(0, 32, 100, 0.36),
-    0 0 0 0.5px rgba(64, 160, 255, 0.3),
-    0 14px 30px -4px rgba(10, 132, 255, 0.48);
+  --glass-primary-shadow:
+    inset 0 1px 0.75px oklch(100% 0 0 / 0.36),
+    inset 0 -1.25px 1.5px oklch(18% 0.06 252 / 0.36),
+    0 0 0 0.5px oklch(68% 0.12 252 / 0.28),
+    0 12px 24px -6px oklch(0% 0 0 / 0.5);
 
-  --lg-item-hover: rgba(255, 255, 255, 0.12);
-  --lg-item-active: rgba(255, 255, 255, 0.2);
-  --lg-specular-color: rgba(255, 255, 255, 0.28);
-
-  --ambient-a: rgba(255, 112, 54, 0.32);
-  --ambient-b: rgba(10, 136, 255, 0.32);
-  --ambient-c: rgba(191, 90, 242, 0.22);
+  --glass-item-hover: oklch(100% 0 0 / 0.10);
+  --glass-item-active: oklch(100% 0 0 / 0.16);
+  --glass-specular: oklch(100% 0 0 / 0.22);
+  --glass-icon-rim: inset 0 1px 0.5px oklch(100% 0 0 / 0.2);
+  --glass-top-fade: linear-gradient(
+    to bottom,
+    oklch(14% 0.008 250 / 0.74) 0%,
+    oklch(14% 0.008 250 / 0.22) 60%,
+    oklch(14% 0.008 250 / 0) 100%
+  );
 }
 
 *, *::before, *::after { box-sizing: border-box; }
+html, body { overflow-x: clip; }
 html { scroll-behavior: smooth; }
 body {
   position: relative;
   margin: 0;
-  color: var(--ink);
-  background: var(--page);
-  font: 15.5px/1.68 var(--font-family);
+  color: var(--color-ink);
+  background: var(--color-paper);
+  font: 16px/1.62 var(--font-sans);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
-  overflow-x: hidden;
 }
 
-a { color: var(--lg-accent); text-decoration: none; }
+a { color: var(--color-accent); text-decoration: none; }
 a:hover { text-decoration: underline; }
 a:focus-visible, button:focus-visible, summary:focus-visible {
-  outline: 2px solid var(--lg-accent);
+  outline: 2px solid var(--color-focus);
   outline-offset: 2px;
 }
 
 code {
   font-family: var(--font-mono);
   font-size: 0.87em;
-  background: var(--block);
+  background: var(--color-block);
   padding: 0.12em 0.46em;
   border-radius: 7px;
   white-space: nowrap;
 }
 
 .wrap {
-  max-width: 860px;
+  max-width: 1020px;
   margin: 0 auto;
-  padding: 0 24px;
+  padding: 0 var(--space-5);
 }
 
-/* ---------- 贯穿全屏的柔和多色光学基底，使透明玻璃始终有色可折射 ---------- */
-.ambient-field {
+/* ---------- 中性日光漫射 + 极细建筑网格（零紫青炫彩） ---------- */
+.optical-ground {
   position: fixed;
-  inset: -80px 0 0 0;
+  inset: 0;
   pointer-events: none;
   z-index: 0;
-  background:
-    radial-gradient(46% 42% at 22% 8%, var(--ambient-a), transparent 68%),
-    radial-gradient(44% 42% at 78% 12%, var(--ambient-b), transparent 70%),
-    radial-gradient(48% 46% at 52% 62%, var(--ambient-c), transparent 74%);
+  background-image:
+    var(--daylight-veil),
+    linear-gradient(to right, var(--daylight-grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--daylight-grid) 1px, transparent 1px);
+  background-size: 100% 100%, 40px 40px, 40px 40px;
 }
 
 main, footer, header { position: relative; z-index: 1; }
 
-/* ---------- Clear Optical Liquid Glass Surface (菲涅尔 135° 渐变描边) ---------- */
+/* ---------- Clear Optical Liquid Glass Surface ---------- */
 .lg-surface {
   position: relative;
   isolation: isolate;
-  background: var(--lg-bg);
-  backdrop-filter: var(--lg-blur);
-  -webkit-backdrop-filter: var(--lg-blur);
-  box-shadow: var(--lg-shadow);
-  transition: background 180ms ease, transform 220ms cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 200ms ease;
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-shadow);
+  transition: transform 200ms cubic-bezier(0.2, 0.8, 0.2, 1), opacity 160ms ease;
 }
 
 .lg-surface::before,
@@ -299,17 +416,17 @@ main, footer, header { position: relative; z-index: 1; }
   inset: 0;
   border-radius: inherit;
   padding: 1px;
-  background: var(--lg-rim);
-  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  background: var(--glass-rim);
+  -webkit-mask: linear-gradient(var(--mask-solid) 0 0) content-box, linear-gradient(var(--mask-solid) 0 0);
   -webkit-mask-composite: xor;
-  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask: linear-gradient(var(--mask-solid) 0 0) content-box, linear-gradient(var(--mask-solid) 0 0);
   mask-composite: exclude;
   pointer-events: none;
   z-index: 1;
 }
 
 .lg-btn-prominent::before {
-  background: var(--lg-prominent-rim);
+  background: var(--glass-primary-rim);
 }
 
 [data-lg-specular]::after {
@@ -321,11 +438,11 @@ main, footer, header { position: relative; z-index: 1; }
   opacity: 0;
   z-index: 1;
   background: radial-gradient(
-    145px circle at var(--lg-mx, 50%) var(--lg-my, 50%),
-    var(--lg-specular-color),
+    140px circle at var(--lg-mx, 50%) var(--lg-my, 50%),
+    var(--glass-specular),
     transparent 64%
   );
-  transition: opacity 220ms ease;
+  transition: opacity 200ms ease;
 }
 [data-lg-specular]:hover::after { opacity: 1; }
 
@@ -334,26 +451,21 @@ main, footer, header { position: relative; z-index: 1; }
   position: sticky;
   top: 0;
   z-index: 50;
-  padding: 16px 16px 20px;
+  padding: 16px 20px 20px;
   pointer-events: none;
-  background: linear-gradient(
-    to bottom,
-    color-mix(in srgb, var(--page) 56%, transparent) 0%,
-    color-mix(in srgb, var(--page) 16%, transparent) 62%,
-    transparent 100%
-  );
+  background: var(--glass-top-fade);
 }
 
 .topbar-dock {
   pointer-events: auto;
-  max-width: 780px;
+  max-width: 964px;
   margin: 0 auto;
   padding: 5px 6px 5px 14px;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: var(--space-3);
 }
 
 .brand-link,
@@ -367,7 +479,7 @@ main, footer, header { position: relative; z-index: 1; }
   display: inline-flex;
   align-items: center;
   gap: 9px;
-  color: var(--ink);
+  color: var(--color-ink);
   font-weight: 700;
   font-size: 14.5px;
   letter-spacing: -0.02em;
@@ -378,12 +490,12 @@ main, footer, header { position: relative; z-index: 1; }
 .brand-mark {
   width: 26px;
   height: 26px;
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
   display: grid;
   place-items: center;
-  background: rgba(255, 90, 38, 0.16);
-  box-shadow: inset 0 1px 0.5px rgba(255, 255, 255, 0.5);
-  color: var(--lg-spark);
+  background: var(--color-spark-soft);
+  box-shadow: var(--glass-icon-rim);
+  color: var(--color-spark);
   flex: 0 0 auto;
 }
 
@@ -398,15 +510,16 @@ main, footer, header { position: relative; z-index: 1; }
   align-items: center;
   min-height: 34px;
   padding: 6px 13px;
-  border-radius: 999px;
-  color: var(--soft);
+  border-radius: var(--radius-pill);
+  color: var(--color-ink-2);
   font-size: 13.5px;
   font-weight: 500;
-  transition: background-color 150ms ease, color 150ms ease;
+  white-space: nowrap;
+  transition: background-color 140ms ease, color 140ms ease;
 }
 .topbar nav a:hover {
-  color: var(--ink);
-  background: var(--lg-item-hover);
+  color: var(--color-ink);
+  background: var(--glass-item-hover);
   text-decoration: none;
 }
 
@@ -417,54 +530,58 @@ main, footer, header { position: relative; z-index: 1; }
   width: 34px;
   height: 34px;
   border: 0;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   background: transparent;
-  color: var(--ink);
+  color: var(--color-ink);
   cursor: pointer;
   flex: 0 0 auto;
-  transition: background-color 150ms ease, transform 180ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  transition: background-color 140ms ease, transform 160ms cubic-bezier(0.2, 0.8, 0.2, 1);
 }
-.theme-btn:hover { background: var(--lg-item-hover); }
-.theme-btn:active { background: var(--lg-item-active); transform: scale(0.94); }
+.theme-btn:hover { background: var(--glass-item-hover); }
+.theme-btn:active { background: var(--glass-item-active); transform: scale(0.94); }
 
-/* ---------- Hero 巨型排版 + 水珠液态按钮 ---------- */
+/* ---------- 非对称 Hero（1280×800 首屏完整可见，零居中叠罗汉） ---------- */
 .hero {
-  padding: 46px 0 36px;
-  text-align: center;
+  padding: 40px 0 64px;
 }
 
-.hero-badge {
-  width: 74px;
-  height: 74px;
-  margin: 0 auto 24px;
-  border-radius: 22px;
+.hero-grid {
   display: grid;
-  place-items: center;
-  color: var(--lg-spark);
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+  gap: 44px;
+  align-items: center;
+}
+
+.hero-copy {
+  min-width: 0;
 }
 
 .hero h1 {
-  margin: 0 0 14px;
-  font-size: clamp(36px, 6.2vw, 56px);
+  margin: 0 0 16px;
+  font-size: clamp(36px, 5.2vw, 56px);
   line-height: 1.06;
   font-weight: 700;
-  letter-spacing: -0.035em;
+  letter-spacing: -0.032em;
+  color: var(--color-ink);
+  text-wrap: balance;
+  overflow-wrap: break-word;
+  min-width: 0;
 }
 
 .tagline {
-  margin: 0 auto;
-  max-width: 560px;
-  font-size: clamp(16px, 2.2vw, 19px);
-  line-height: 1.5;
-  color: var(--soft);
+  margin: 0;
+  max-width: 48ch;
+  font-size: 17px;
+  line-height: 1.58;
+  color: var(--color-ink-2);
+  text-wrap: pretty;
 }
 
 .cta {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px;
-  justify-content: center;
-  margin: 30px 0 18px;
+  gap: var(--space-3);
+  margin: 28px 0 24px;
 }
 
 .lg-btn {
@@ -473,333 +590,239 @@ main, footer, header { position: relative; z-index: 1; }
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: var(--space-2);
   min-height: 48px;
-  padding: 12px 26px;
-  border-radius: 999px;
+  padding: 12px 24px;
+  border-radius: var(--radius-pill);
   font-size: 15px;
   font-weight: 600;
   letter-spacing: -0.012em;
-  transition: transform 200ms cubic-bezier(0.2, 0.8, 0.2, 1), filter 160ms ease, background 180ms ease;
+  white-space: nowrap;
+  transition: transform 180ms cubic-bezier(0.2, 0.8, 0.2, 1), opacity 160ms ease;
 }
-.lg-btn:hover { text-decoration: none; transform: translateY(-1.5px); }
-.lg-btn:active { transform: scale(0.98); -webkit-text-stroke: 0.25px; }
+.lg-btn:hover { text-decoration: none; transform: translateY(-1px); }
+.lg-btn:active { transform: scale(0.985); }
 
 .lg-btn-prominent {
-  background: var(--lg-prominent-bg);
-  color: #ffffff;
-  backdrop-filter: blur(18px) saturate(1.9);
-  -webkit-backdrop-filter: blur(18px) saturate(1.9);
-  box-shadow: var(--lg-prominent-shadow);
-  text-shadow: 0 1px 2px rgba(0, 40, 110, 0.24);
+  background: var(--glass-primary-bg);
+  color: var(--color-accent-ink);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-primary-shadow);
 }
-.lg-btn-prominent:hover { filter: brightness(1.07); }
 
-.lg-btn-glass { color: var(--ink); }
-.lg-btn-glass:hover { background: var(--lg-bg-hover); }
+.lg-btn-glass {
+  color: var(--color-ink);
+}
+.lg-btn-glass:hover { background: var(--glass-bg-hover); }
 
-.meta-line {
+/* 语义规格行（替代中点拼接字符串） */
+.spec-strip {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
-  align-items: center;
-  gap: 8px 14px;
+  gap: 10px 24px;
   margin: 0;
-  padding: 0;
-  list-style: none;
-  color: var(--soft);
-  font-size: 13px;
+  padding-top: 18px;
+  border-top: 1px solid var(--color-rule);
+}
+.spec-pair {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.spec-pair dt {
+  font-size: 12px;
   font-weight: 500;
+  color: var(--color-muted);
 }
-.meta-line li {
-  display: inline-flex;
-  align-items: center;
-  gap: 14px;
-}
-.meta-line li + li::before {
-  content: "·";
-  color: var(--faint);
-}
-
-/* ---------- Liquid Glass 流动光场折射舞台 ---------- */
-.stage-wrap {
-  padding: 12px 0 28px;
+.spec-pair dd {
+  margin: 0;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--color-ink);
+  font-variant-numeric: tabular-nums;
 }
 
+/* ---------- 右侧建筑日光光学舞台 + 真实四重幂等玻璃面板 ---------- */
 .glass-stage {
   position: relative;
   overflow: hidden;
-  border-radius: 30px;
-  padding: 46px 24px;
-  background: linear-gradient(135deg, #131826 0%, #0d1322 50%, #171326 100%);
-  box-shadow: 0 20px 50px -18px rgba(15, 23, 42, 0.35);
-  display: grid;
-  place-items: center;
+  border-radius: var(--radius-lg);
+  padding: 28px;
+  background-color: var(--color-paper-2);
+  background-image:
+    var(--stage-beam),
+    linear-gradient(to right, var(--stage-grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--stage-grid) 1px, transparent 1px),
+    var(--stage-backdrop);
+  background-size: 100% 100%, 28px 28px, 28px 28px, 100% 100%;
+  border: 1px solid var(--color-rule);
 }
 
-.stage-orb {
-  position: absolute;
-  border-radius: 50%;
-  filter: blur(38px);
-  pointer-events: none;
-  opacity: 0.85;
-}
-.orb-1 {
-  width: 280px;
-  height: 280px;
-  left: -30px;
-  top: -40px;
-  background: radial-gradient(circle, #ff6b2c 0%, rgba(255, 107, 44, 0) 70%);
-  animation: orb-drift-1 14s ease-in-out infinite alternate;
-}
-.orb-2 {
-  width: 320px;
-  height: 320px;
-  right: -40px;
-  top: -20px;
-  background: radial-gradient(circle, #0a84ff 0%, rgba(10, 132, 255, 0) 70%);
-  animation: orb-drift-2 16s ease-in-out infinite alternate;
-}
-.orb-3 {
-  width: 260px;
-  height: 260px;
-  left: 36%;
-  bottom: -90px;
-  background: radial-gradient(circle, #bf5af2 0%, rgba(191, 90, 242, 0) 70%);
-  animation: orb-drift-3 18s ease-in-out infinite alternate;
-}
-@keyframes orb-drift-1 {
-  from { transform: translate(0, 0) scale(1); }
-  to { transform: translate(60px, 34px) scale(1.12); }
-}
-@keyframes orb-drift-2 {
-  from { transform: translate(0, 0) scale(1); }
-  to { transform: translate(-54px, 42px) scale(1.08); }
-}
-@keyframes orb-drift-3 {
-  from { transform: translate(0, 0) scale(1); }
-  to { transform: translate(40px, -26px) scale(1.15); }
-}
-
-/* 舞台中央超通透光学液态玻璃弹窗预览 */
-.stage-demo-card {
-  position: relative;
-  z-index: 2;
-  isolation: isolate;
-  width: min(368px, 100%);
-  border-radius: 26px;
+.glass-pane {
+  border-radius: var(--radius-md);
   padding: 22px 24px;
-  color: #ffffff;
-  background: linear-gradient(
-    155deg,
-    rgba(255, 255, 255, 0.22) 0%,
-    rgba(255, 255, 255, 0.06) 50%,
-    rgba(255, 255, 255, 0.14) 100%
-  );
-  backdrop-filter: blur(26px) saturate(2.1) brightness(1.08);
-  -webkit-backdrop-filter: blur(26px) saturate(2.1) brightness(1.08);
-  box-shadow:
-    inset 0 1.5px 1.25px rgba(255, 255, 255, 0.55),
-    inset 0 -1px 1.5px rgba(255, 255, 255, 0.16),
-    0 28px 56px -14px rgba(0, 0, 0, 0.48);
   display: flex;
   flex-direction: column;
   gap: 16px;
-  text-align: left;
-}
-.stage-demo-card::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  padding: 1px;
-  background: linear-gradient(
-    135deg,
-    rgba(255, 255, 255, 0.78) 0%,
-    rgba(255, 255, 255, 0.2) 36%,
-    rgba(255, 255, 255, 0.06) 66%,
-    rgba(255, 255, 255, 0.46) 100%
-  );
-  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-  -webkit-mask-composite: xor;
-  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-  mask-composite: exclude;
-  pointer-events: none;
 }
 
-.demo-top {
+.pane-head {
+  position: relative;
+  z-index: 2;
   display: flex;
-  align-items: center;
+  align-items: baseline;
   justify-content: space-between;
-  gap: 10px;
+  gap: var(--space-3);
 }
-.demo-title {
-  font-size: 13.5px;
+.pane-title {
+  font-size: 15px;
   font-weight: 700;
   letter-spacing: -0.015em;
+  color: var(--color-ink);
 }
-.demo-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 4px 10px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.14);
-  box-shadow: inset 0 1px 0.5px rgba(255, 255, 255, 0.42);
-  font-size: 11px;
-  font-weight: 600;
-  color: #98f8b2;
-}
-.demo-pill::before {
-  content: "";
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: #30d158;
-  box-shadow: 0 0 8px rgba(48, 209, 88, 0.8);
-}
-.demo-headline {
-  font-size: 20px;
-  line-height: 1.2;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-}
-.demo-sub {
-  margin-top: 4px;
-  font-size: 12.5px;
-  color: rgba(255, 255, 255, 0.8);
-}
-.demo-stats {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 10px;
-  padding-top: 2px;
-}
-.demo-stat-val {
-  display: block;
-  font-size: 19px;
-  line-height: 1.15;
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-}
-.demo-stat-label {
-  display: block;
-  margin-top: 3px;
-  font-size: 11px;
-  color: rgba(255, 255, 255, 0.72);
-}
-.demo-bar {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 40px;
-  border-radius: 999px;
-  background: linear-gradient(165deg, rgba(54, 166, 255, 0.78), rgba(0, 118, 255, 0.62) 52%, rgba(0, 108, 245, 0.8));
-  box-shadow:
-    inset 0 1.25px 1px rgba(255, 255, 255, 0.56),
-    inset 0 -1px 1.5px rgba(0, 40, 120, 0.28),
-    0 10px 22px -4px rgba(0, 122, 255, 0.48);
-  font-size: 13.5px;
-  font-weight: 600;
-  text-shadow: 0 1px 2px rgba(0, 40, 110, 0.24);
+.pane-note {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--color-muted);
 }
 
-/* ---------- 轻提示 Notice ---------- */
+.guard-list {
+  position: relative;
+  z-index: 2;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.guard-list li {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr);
+  gap: 10px;
+  padding: 11px 0;
+  border-top: 1px solid var(--color-rule);
+}
+.guard-list li:first-child {
+  border-top: 0;
+  padding-top: 2px;
+}
+.guard-list li:last-child {
+  padding-bottom: 0;
+}
+.guard-num {
+  font-size: 12.5px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-accent);
+  padding-top: 2px;
+}
+.guard-copy strong {
+  display: block;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--color-ink);
+}
+.guard-copy span {
+  display: block;
+  margin-top: 2px;
+  font-size: 12.5px;
+  line-height: 1.48;
+  color: var(--color-ink-2);
+}
+
+/* ---------- 提示行 ---------- */
 .notice {
   display: flex;
-  gap: 12px;
+  gap: var(--space-3);
   align-items: flex-start;
+  margin-top: var(--space-5);
   padding: 16px 20px;
-  border-radius: 22px;
-  background: var(--block);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  box-shadow: inset 0 1px 0.75px rgba(255, 255, 255, 0.35), inset 0 0 0 0.5px var(--line);
+  border-radius: var(--radius-md);
+  background: var(--color-block);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--color-rule);
   font-size: 14px;
   line-height: 1.6;
-  color: var(--soft);
+  color: var(--color-ink-2);
 }
-.notice strong { color: var(--ink); font-weight: 600; }
+.notice strong { color: var(--color-ink); font-weight: 600; }
 .notice-ico {
   width: 22px;
   height: 22px;
-  margin-top: 1px;
+  margin-top: 2px;
   flex: 0 0 auto;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   display: grid;
   place-items: center;
-  background: rgba(255, 149, 0, 0.16);
-  color: var(--lg-warn);
+  background: var(--color-warn-soft);
+  color: var(--color-warn);
 }
 .notice-info .notice-ico {
-  background: rgba(0, 122, 255, 0.16);
-  color: var(--lg-accent);
+  background: var(--color-accent-soft);
+  color: var(--color-accent);
 }
 
-/* ---------- 扁平瑞士排版区块 ---------- */
+/* ---------- 表面阶梯区块（变化节奏，拒绝统一模板） ---------- */
 section {
-  padding: 56px 0;
-  scroll-margin-top: 86px;
+  padding: var(--space-7) 0;
+  scroll-margin-top: 84px;
 }
 
-section + section {
-  border-top: 1px solid var(--line);
+.band-tinted {
+  background: var(--color-paper-2);
+  border-top: 1px solid var(--color-rule);
+  border-bottom: 1px solid var(--color-rule);
 }
 
 .sec-head {
-  margin: 0 0 32px;
+  margin: 0 0 36px;
 }
 .sec-head h2 {
   margin: 0;
-  font-size: clamp(24px, 3.8vw, 32px);
-  line-height: 1.15;
+  font-size: clamp(26px, 3.6vw, 38px);
+  line-height: 1.12;
   font-weight: 700;
   letter-spacing: -0.028em;
+  color: var(--color-ink);
+  text-wrap: balance;
+  overflow-wrap: break-word;
+  min-width: 0;
 }
 .sec-head p {
-  margin: 8px 0 0;
-  max-width: 560px;
-  color: var(--soft);
-  font-size: 15.5px;
+  margin: 10px 0 0;
+  max-width: 60ch;
+  color: var(--color-ink-2);
+  font-size: 16px;
+  text-wrap: pretty;
 }
 
-.feature-grid {
+/* 结构化特性列表（<dl>，彻底摒弃三列圆形图标 AI 模板卡片） */
+.capability-list {
   display: grid;
-  gap: 32px 28px;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-}
-
-.feature-item {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-.feature-ico {
-  width: 36px;
-  height: 36px;
-  border-radius: 999px;
-  display: grid;
-  place-items: center;
-  background: var(--block);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  box-shadow: inset 0 1px 0.75px rgba(255, 255, 255, 0.45), inset 0 0 0 0.5px var(--line);
-  color: var(--ink);
-  margin-bottom: 2px;
-}
-.feature-item h3 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 44px;
   margin: 0;
+}
+.capability-item {
+  padding: 20px 0;
+  border-top: 1px solid var(--color-rule);
+}
+.capability-item dt {
   font-size: 16px;
   font-weight: 700;
   letter-spacing: -0.015em;
+  color: var(--color-ink);
+  margin-bottom: 6px;
 }
-.feature-item p {
+.capability-item dd {
   margin: 0;
-  font-size: 14px;
-  line-height: 1.62;
-  color: var(--soft);
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: var(--color-ink-2);
+  text-wrap: pretty;
 }
 
+/* 安装步骤序列表 */
 ol.steps {
   list-style: none;
   counter-reset: s;
@@ -810,36 +833,38 @@ ol.steps li {
   counter-increment: s;
   display: grid;
   grid-template-columns: 44px minmax(0, 1fr);
-  gap: 12px;
+  gap: var(--space-3);
   padding: 18px 0;
-}
-ol.steps li + li {
-  border-top: 1px solid var(--line);
+  border-top: 1px solid var(--color-rule);
 }
 ol.steps li::before {
   content: "0" counter(s);
   font-size: 14px;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
-  color: var(--lg-accent);
+  color: var(--color-accent);
   padding-top: 2px;
 }
 ol.steps b {
   display: block;
   font-size: 15.5px;
   font-weight: 600;
+  color: var(--color-ink);
   margin-bottom: 3px;
 }
 ol.steps span {
-  color: var(--soft);
+  color: var(--color-ink-2);
   font-size: 14.5px;
+  text-wrap: pretty;
 }
 
+/* 使用说明表格与操作项 */
 .sub-heading {
-  font-size: 17px;
+  font-size: 18px;
   font-weight: 700;
   letter-spacing: -0.015em;
-  margin: 38px 0 14px;
+  color: var(--color-ink);
+  margin: 44px 0 14px;
 }
 .sub-heading:first-of-type { margin-top: 0; }
 
@@ -850,25 +875,26 @@ table {
   font-size: 14.5px;
 }
 th, td {
-  padding: 13px 12px 13px 0;
+  padding: 14px 14px 14px 0;
   text-align: left;
-  border-bottom: 1px solid var(--line);
+  border-bottom: 1px solid var(--color-rule);
   vertical-align: top;
 }
 th {
-  font-size: 12.5px;
+  font-size: 13px;
   font-weight: 600;
-  color: var(--faint);
+  color: var(--color-muted);
   padding-top: 0;
 }
 td:first-child {
   white-space: nowrap;
   font-weight: 600;
-  padding-right: 20px;
+  color: var(--color-ink);
+  padding-right: 22px;
 }
 td.d {
   font-weight: 400;
-  color: var(--soft);
+  color: var(--color-ink-2);
 }
 .badge {
   display: inline-flex;
@@ -877,25 +903,25 @@ td.d {
   min-width: 28px;
   height: 22px;
   padding: 0 8px;
-  border-radius: 999px;
-  color: #ffffff;
+  border-radius: var(--radius-pill);
+  color: var(--badge-ink);
   font-size: 12px;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
 }
-.b-run { background: #8e8e93; }
-.b-ok { background: #34c759; }
-.b-err { background: #ff3b30; }
+.b-run { background: var(--badge-run); }
+.b-ok { background: var(--badge-ok); }
+.b-err { background: var(--badge-err); }
 
-/* ---------- FAQ：清透液态玻璃披露面板 ---------- */
+/* ---------- FAQ：独立可交互的清透液态玻璃披露条 ---------- */
 .faq-list {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: var(--space-3);
 }
 
 details.faq-item {
-  border-radius: 22px;
+  border-radius: var(--radius-md);
   overflow: hidden;
 }
 details.faq-item:not([open]):hover {
@@ -906,9 +932,10 @@ details.faq-item summary {
   z-index: 2;
   cursor: pointer;
   list-style: none;
-  padding: 17px 22px;
+  padding: var(--space-4) 22px;
   font-weight: 600;
-  font-size: 15px;
+  font-size: 15.5px;
+  color: var(--color-ink);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -918,13 +945,13 @@ details.faq-item summary::-webkit-details-marker { display: none; }
 .faq-chevron {
   width: 26px;
   height: 26px;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   display: grid;
   place-items: center;
-  background: var(--lg-item-hover);
-  color: var(--ink);
+  background: var(--glass-item-hover);
+  color: var(--color-ink);
   flex: 0 0 auto;
-  transition: transform 220ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  transition: transform 200ms cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 details.faq-item[open] .faq-chevron {
   transform: rotate(90deg);
@@ -933,14 +960,16 @@ details.faq-item .body {
   position: relative;
   z-index: 2;
   padding: 0 22px 20px;
-  color: var(--soft);
+  max-width: 68ch;
+  color: var(--color-ink-2);
   font-size: 14.5px;
   line-height: 1.65;
-  animation: lg-enter 280ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  text-wrap: pretty;
+  animation: lg-enter 260ms cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 details.faq-item .body p { margin: 0 0 8px; }
 details.faq-item .body p:last-child { margin: 0; }
-details.faq-item .body b { color: var(--ink); font-weight: 600; }
+details.faq-item .body b { color: var(--color-ink); font-weight: 600; }
 
 @keyframes lg-enter {
   from { opacity: 0; transform: translateY(-5px); }
@@ -949,37 +978,47 @@ details.faq-item .body b { color: var(--ink); font-weight: 600; }
 
 /* ---------- 极简页脚 ---------- */
 footer {
-  border-top: 1px solid var(--line);
+  border-top: 1px solid var(--color-rule);
   padding: 36px 0 56px;
-  text-align: center;
-  color: var(--faint);
-  font-size: 13px;
+  color: var(--color-muted);
+  font-size: 13.5px;
+}
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px 24px;
 }
 footer .links {
   display: flex;
   gap: 20px;
-  justify-content: center;
   flex-wrap: wrap;
-  margin-bottom: 12px;
   font-size: 14px;
-  font-weight: 500;
 }
-footer .links a { color: var(--soft); }
-footer .links a:hover { color: var(--lg-accent); text-decoration: none; }
+footer .links a { color: var(--color-ink-2); }
+footer .links a:hover { color: var(--color-accent); text-decoration: underline; }
+.footer-note { margin: 0; }
 
 /* ---------- 响应式适配 ---------- */
-@media (max-width: 760px) {
-  .feature-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 860px) {
+  .hero-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  .capability-list {
+    grid-template-columns: 1fr;
+  }
 }
 @media (max-width: 620px) {
+  .wrap { padding: 0 18px; }
   .topbar { padding: 12px 12px 14px; }
   .topbar-dock { padding: 4px 5px 4px 12px; }
   .topbar nav a { padding: 6px 9px; font-size: 13px; }
   .topbar nav .hide-sm { display: none; }
-  .feature-grid { grid-template-columns: 1fr; gap: 24px; }
-  .hero { padding: 28px 0 24px; }
-  .glass-stage { padding: 28px 16px; border-radius: 24px; }
-  section { padding: 40px 0; }
+  .hero { padding: 20px 0 44px; }
+  .glass-stage { padding: 18px; }
+  section { padding: 52px 0; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
@@ -992,11 +1031,11 @@ footer .links a:hover { color: var(--lg-accent); text-decoration: none; }
 </style>
 </head>
 <body>
-<div class="ambient-field" aria-hidden="true"></div>
+<div class="optical-ground" aria-hidden="true"></div>
 
 <header class="topbar">
   <div class="lg-surface topbar-dock" data-lg-specular>
-    <a href="#" class="brand-link">
+    <a href="#" class="brand-link" aria-label="抖音续火花助手首页">
       <span class="brand-mark" aria-hidden="true">
         <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor">
           <path d="M12.7 2.4c-.3-.5-1-.4-1.2.1C9.5 7.4 5.5 9.8 5.5 14.7A6.5 6.5 0 0 0 12 21.2a6.5 6.5 0 0 0 6.5-6.5c0-3.4-2.1-6.2-4.6-7.8-.5-.3-1.1.1-1 .7.1 1 .1 2.2-.6 3-.6.6-1.6.4-1.8-.4-.4-1.9.7-4.5 2.2-7.8Z" />
@@ -1013,7 +1052,7 @@ footer .links a:hover { color: var(--lg-accent); text-decoration: none; }
       <a href="https://github.com/TomShi11/douyin-spark-keeper" target="_blank" rel="noopener" class="hide-sm">GitHub</a>
     </nav>
 
-    <button type="button" id="themeToggle" class="theme-btn" title="切换浅色 / 深色外观" aria-label="切换浅色或深色外观">
+    <button type="button" id="themeToggle" class="theme-btn" title="切换浅色与深色外观" aria-label="切换浅色与深色外观">
       <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
         <path d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.39 5.39 0 0 1-4.4 2.26 5.4 5.4 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1Z" />
       </svg>
@@ -1024,77 +1063,91 @@ footer .links a:hover { color: var(--lg-accent); text-decoration: none; }
 <main>
   <div class="hero">
     <div class="wrap">
-      <div class="lg-surface hero-badge" data-lg-specular aria-hidden="true">
-        <svg viewBox="0 0 24 24" width="34" height="34" fill="currentColor">
-          <path d="M12.7 2.4c-.3-.5-1-.4-1.2.1C9.5 7.4 5.5 9.8 5.5 14.7A6.5 6.5 0 0 0 12 21.2a6.5 6.5 0 0 0 6.5-6.5c0-3.4-2.1-6.2-4.6-7.8-.5-.3-1.1.1-1 .7.1 1 .1 2.2-.6 3-.6.6-1.6.4-1.8-.4-.4-1.9.7-4.5 2.2-7.8Z" />
-        </svg>
-      </div>
-      <h1>每天自动续火花</h1>
-      <p class="tagline">Microsoft Edge / Chrome 扩展。默认启动浏览器立即后台静默执行，也支持每日定时触发，不抢焦点，同一天绝不重复打扰。</p>
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <h1>每天自动续火花</h1>
+          <p class="tagline">Edge 与 Chrome 本地扩展。默认启动浏览器立即在后台静默执行，也支持每日定时触发，依据页面真实聊天记录确保同一天绝不重复发送。</p>
 
-      <div class="cta" id="download">
-        <a class="lg-btn lg-btn-prominent" data-lg-specular href="https://github.com/TomShi11/douyin-spark-keeper/releases/latest/download/douyin-spark-keeper.zip">
-          <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
-            <path d="M12 3a1 1 0 0 1 1 1v9.59l2.3-2.3a1 1 0 1 1 1.4 1.42l-4 4a1 1 0 0 1-1.4 0l-4-4a1 1 0 1 1 1.4-1.42l2.3 2.3V4a1 1 0 0 1 1-1ZM5 19a1 1 0 1 1 0-2h14a1 1 0 1 1 0 2H5Z" />
-          </svg>
-          <span>下载扩展（约 91 KB）</span>
-        </a>
-        <a class="lg-surface lg-btn lg-btn-glass" data-lg-specular href="https://github.com/TomShi11/douyin-spark-keeper" target="_blank" rel="noopener">
-          <span>查看源码</span>
-        </a>
-      </div>
-
-      <ul class="meta-line">
-        <li>v2.0.6</li>
-        <li>Manifest V3</li>
-        <li>仅本地运行 · 不上传数据</li>
-        <li>MIT 开源</li>
-      </ul>
-    </div>
-  </div>
-
-  <!-- Liquid Glass 动态光场折射舞台 -->
-  <div class="stage-wrap">
-    <div class="wrap">
-      <div class="glass-stage" aria-label="扩展清透液态玻璃面板效果预览">
-        <span class="stage-orb orb-1" aria-hidden="true"></span>
-        <span class="stage-orb orb-2" aria-hidden="true"></span>
-        <span class="stage-orb orb-3" aria-hidden="true"></span>
-
-        <div class="stage-demo-card" data-lg-specular>
-          <div class="demo-top">
-            <span class="demo-title">抖音续火花助手 · 2.0.6</span>
-            <span class="demo-pill">自动运行中</span>
+          <div class="cta" id="download">
+            <a class="lg-btn lg-btn-prominent" data-lg-specular href="https://github.com/TomShi11/douyin-spark-keeper/releases/latest/download/douyin-spark-keeper.zip">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+                <path d="M12 3a1 1 0 0 1 1 1v9.59l2.3-2.3a1 1 0 1 1 1.4 1.42l-4 4a1 1 0 0 1-1.4 0l-4-4a1 1 0 1 1 1.4-1.42l2.3 2.3V4a1 1 0 0 1 1-1ZM5 19a1 1 0 1 1 0-2h14a1 1 0 1 1 0 2H5Z" />
+              </svg>
+              <span>下载扩展（约 91 KB）</span>
+            </a>
+            <a class="lg-surface lg-btn lg-btn-glass" data-lg-specular href="https://github.com/TomShi11/douyin-spark-keeper" target="_blank" rel="noopener">
+              <span>查看源码</span>
+            </a>
           </div>
-          <div>
-            <div class="demo-headline">今日检查已完成</div>
-            <div class="demo-sub">已成功向 12 位好友发送火花 · 启动即跑</div>
+
+          <dl class="spec-strip">
+            <div class="spec-pair">
+              <dt>当前版本</dt>
+              <dd>v2.0.7</dd>
+            </div>
+            <div class="spec-pair">
+              <dt>运行架构</dt>
+              <dd>Manifest V3</dd>
+            </div>
+            <div class="spec-pair">
+              <dt>隐私策略</dt>
+              <dd>仅本地存储，零外部请求</dd>
+            </div>
+            <div class="spec-pair">
+              <dt>开源协议</dt>
+              <dd>MIT</dd>
+            </div>
+          </dl>
+        </div>
+
+        <!-- 右侧中性日光光学透明玻璃规格面板（展示真实四重幂等防线，零虚假数字、零炫彩） -->
+        <div class="glass-stage" aria-label="四重防重复执行防线">
+          <div class="lg-surface glass-pane" data-lg-specular>
+            <div class="pane-head">
+              <span class="pane-title">四重防重复防线</span>
+              <span class="pane-note">页面记录即真值</span>
+            </div>
+            <ol class="guard-list">
+              <li>
+                <span class="guard-num">01</span>
+                <div class="guard-copy">
+                  <strong>每日全局闸门</strong>
+                  <span>当日自动任务成功完成后立即休眠，不再重复打开后台标签页。</span>
+                </div>
+              </li>
+              <li>
+                <span class="guard-num">02</span>
+                <div class="guard-copy">
+                  <strong>头像指纹身份校验</strong>
+                  <span>点开会话后二次核对头像文件指纹，避免列表重排导致误发他人。</span>
+                </div>
+              </li>
+              <li>
+                <span class="guard-num">03</span>
+                <div class="guard-copy">
+                  <strong>实时聊天记录判定</strong>
+                  <span>逐条解析页面消息流与跨午夜时间戳，今天已聊过即直接跳过。</span>
+                </div>
+              </li>
+              <li>
+                <span class="guard-num">04</span>
+                <div class="guard-copy">
+                  <strong>失败即停，绝不重发</strong>
+                  <span>未登录、验证码或单条校验异常时立刻止损并通知，宁可漏发不打扰。</span>
+                </div>
+              </li>
+            </ol>
           </div>
-          <div class="demo-stats">
-            <div>
-              <span class="demo-stat-val">12</span>
-              <span class="demo-stat-label">今日续火</span>
-            </div>
-            <div>
-              <span class="demo-stat-val">09:00</span>
-              <span class="demo-stat-label">上次执行</span>
-            </div>
-            <div>
-              <span class="demo-stat-val">12 / 3</span>
-              <span class="demo-stat-label">成功 / 跳过</span>
-            </div>
-          </div>
-          <div class="demo-bar">立即执行一次</div>
         </div>
       </div>
 
-      <div class="notice" style="margin-top:20px">
+      <div class="notice">
         <span class="notice-ico" aria-hidden="true">
           <svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor">
             <path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 5a1.1 1.1 0 0 1 1.1 1.1v4.8a1.1 1.1 0 1 1-2.2 0V8.1A1.1 1.1 0 0 1 12 7Zm0 10.2a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5Z" />
           </svg>
         </span>
-        <div><strong>本扩展未上架应用商店</strong>，需以「开发人员模式」手动加载。下载得到的是 ZIP 压缩包，<strong>请解压到一个长期保留的文件夹</strong>，浏览器每次启动都要读取它 —— 删掉或移动后扩展会失效。</div>
+        <div><strong>本扩展未上架应用商店</strong>，需以「开发人员模式」手动加载。下载得到的是 ZIP 压缩包，<strong>请解压到一个长期保留的文件夹</strong>，浏览器每次启动都要读取它，删掉或移动后扩展会失效。</div>
       </div>
     </div>
   </div>
@@ -1103,76 +1156,58 @@ footer .links a:hover { color: var(--lg-accent); text-decoration: none; }
     <div class="wrap">
       <div class="sec-head">
         <h2>它做了什么</h2>
-        <p>抖音火花需要双方每天互发消息才能延续。好友一多，逐个点开发消息就成了负担。</p>
+        <p>抖音火花要求双方每天互发消息才能延续。好友一多，逐个点开聊天框打卡就成了重复负担。</p>
       </div>
-      <div class="feature-grid">
-        <div class="feature-item">
-          <span class="feature-ico" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm1 5a1 1 0 1 0-2 0v5c0 .33.16.64.44.83l3.2 2.13a1 1 0 1 0 1.11-1.66L13 11.46V7Z"/></svg>
-          </span>
-          <h3>启动即跑 · 可选定时</h3>
-          <p>默认在浏览器启动后立即于后台静默打开抖音私信执行，也可在设置中指定每日固定时间自动触发，全程不抢焦点。</p>
+      <dl class="capability-list">
+        <div class="capability-item">
+          <dt>启动即跑，也可指定每日时间</dt>
+          <dd>默认在浏览器启动后立即于后台非激活标签页静默执行，也可在设置中切换为每日固定时刻自动触发，全程不抢焦点。</dd>
         </div>
-        <div class="feature-item">
-          <span class="feature-ico" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M10.5 3a7.5 7.5 0 1 0 4.65 13.38l4.23 4.24a1 1 0 0 0 1.42-1.42l-4.24-4.23A7.5 7.5 0 0 0 10.5 3Zm0 2a5.5 5.5 0 1 1 0 11 5.5 5.5 0 0 1 0-11Z"/></svg>
-          </span>
-          <h3>自动识别火花</h3>
-          <p>滚动扫描完整会话列表（含虚拟列表未渲染部分），自动识别火花标记与「重燃中」状态。</p>
+        <div class="capability-item">
+          <dt>深度扫描虚拟会话列表</dt>
+          <dd>自动步进滚动完整会话列表（含视口外未渲染节点），识别标准火花标记、连续天数与「重燃中」状态。</dd>
         </div>
-        <div class="feature-item">
-          <span class="feature-ico" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 4a6 6 0 1 1 0 12 6 6 0 0 1 0-12Zm0 3a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z"/></svg>
-          </span>
-          <h3>不会发错人</h3>
-          <p>以头像指纹认人，点开会话后二次校验身份 —— 列表因新消息随时重排也不会误发。</p>
+        <div class="capability-item">
+          <dt>头像指纹精准寻址</dt>
+          <dd>以头像文件特征识别好友身份，切入会话后二次校验，列表因新消息实时重排也不会发错人。</dd>
         </div>
-        <div class="feature-item">
-          <span class="feature-ico" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M12 2.2 4 5.6v5.8c0 5.1 3.4 9.7 8 10.8 4.6-1.1 8-5.7 8-10.8V5.6l-8-3.4Zm-1 13.3-3.5-3.5 1.4-1.4 2.1 2.1 4.6-4.6 1.4 1.4-6 6Z"/></svg>
-          </span>
-          <h3>四重防重复</h3>
-          <p>每日闸门 → 身份校验 → 读取页面聊天记录 → 失败不重试。宁可漏发，绝不重复打扰。</p>
+        <div class="capability-item">
+          <dt>白黑名单与发送节奏可控</dt>
+          <dd>白名单强制纳入、黑名单最高优先级排除，支持自定义发送内容、单次处理上限与 2 至 5 秒随机停顿间隔。</dd>
         </div>
-        <div class="feature-item">
-          <span class="feature-ico" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M4 6.25a.75.75 0 0 0 0 1.5h3.15a2.75 2.75 0 0 0 5.2 0H20a.75.75 0 0 0 0-1.5h-7.65a2.75 2.75 0 0 0-5.2 0H4Zm0 10a.75.75 0 0 0 0 1.5h7.65a2.75 2.75 0 0 0 5.2 0H20a.75.75 0 0 0 0-1.5h-3.15a2.75 2.75 0 0 0-5.2 0H4Z"/></svg>
-          </span>
-          <h3>名单与节奏可控</h3>
-          <p>白名单强制纳入、黑名单永久排除，发送内容、执行时间、随机间隔与单次上限均可自定义。</p>
+        <div class="capability-item">
+          <dt>抖音改版在线容灾</dt>
+          <dd>DOM 选择器集中解耦，支持在偏好设置「高级」中直接填写 JSON 覆盖规则，无需重新打包源码。</dd>
         </div>
-        <div class="feature-item">
-          <span class="feature-ico" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5Zm-3 8V7a3 3 0 1 1 6 0v3H9Z"/></svg>
-          </span>
-          <h3>数据不出本机</h3>
-          <p>配置与日志只存在浏览器本地，无任何外部网络请求，源码完全公开可审计。</p>
+        <div class="capability-item">
+          <dt>数据完全留在本地</dt>
+          <dd>配置、统计与执行日志均保存在浏览器本地存储中，无任何远端接口调用，全部代码公开可审计。</dd>
         </div>
-      </div>
+      </dl>
     </div>
   </section>
 
-  <section id="install">
+  <section id="install" class="band-tinted">
     <div class="wrap">
       <div class="sec-head">
         <h2>安装步骤</h2>
         <p>约一分钟完成，只需配置一次。</p>
       </div>
       <ol class="steps">
-        <li><div><b>下载并解压</b><span>点上方按钮下载 ZIP，解压到长期保留的目录，例如 <code>D:\Edge扩展\douyin-spark-keeper</code>。解压后文件夹里应能看到 <code>manifest.json</code>。</span></div></li>
+        <li><div><b>下载并解压</b><span>点击上方下载按钮获取 ZIP，解压到长期保留的目录，例如 <code>D:\Edge扩展\douyin-spark-keeper</code>。解压后文件夹内应能直接看到 <code>manifest.json</code>。</span></div></li>
         <li><div><b>打开扩展管理页</b><span>在 Edge 地址栏输入 <code>edge://extensions/</code> 回车（Chrome 输入 <code>chrome://extensions/</code>）。</span></div></li>
         <li><div><b>启用开发人员模式</b><span>打开扩展管理页中的「开发人员模式」开关。</span></div></li>
-        <li><div><b>加载扩展</b><span>点击「加载解压缩的扩展」，选择第 1 步解压出的、含 <code>manifest.json</code> 的文件夹。</span></div></li>
-        <li><div><b>固定图标并登录抖音</b><span>建议把扩展图标固定到工具栏方便查看状态。确认浏览器已登录抖音网页版、能正常打开私信。</span></div></li>
+        <li><div><b>加载解压缩的扩展</b><span>点击「加载解压缩的扩展」，选择第 1 步解压出的、包含 <code>manifest.json</code> 的文件夹。</span></div></li>
+        <li><div><b>固定图标并确认登录</b><span>将扩展图标固定到工具栏便于查看状态，并确保当前浏览器已登录抖音网页版、能正常访问私信。</span></div></li>
       </ol>
 
-      <div class="notice notice-info" style="margin-top:24px">
+      <div class="notice notice-info">
         <span class="notice-ico" aria-hidden="true">
           <svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor">
             <path d="M17.65 6.35A7.95 7.95 0 0 0 12 4a8 8 0 1 0 7.75 10h-2.1a6 6 0 1 1-1.42-6.23L13 11h7V4l-2.35 2.35Z" />
           </svg>
         </span>
-        <div><strong>更新版本时</strong>：下载新包覆盖原目录，然后回到 <code>edge://extensions/</code> 点击本扩展的「重新加载」。浏览器运行的是扩展副本，不点重新加载仍会执行旧代码。</div>
+        <div><strong>更新版本时</strong>：下载新包覆盖原目录，随后回到 <code>edge://extensions/</code> 点击本扩展的「重新加载」。浏览器运行的是已载入副本，不点重新加载仍会执行旧代码。</div>
       </div>
     </div>
   </section>
@@ -1181,46 +1216,30 @@ footer .links a:hover { color: var(--lg-accent); text-decoration: none; }
     <div class="wrap">
       <div class="sec-head">
         <h2>使用说明</h2>
-        <p>装好即生效，无需任何配置。下次启动浏览器时会自动立即执行一次。</p>
+        <p>装好即生效，无需额外配置。下次启动浏览器时会自动立即执行一次。</p>
       </div>
 
-      <h3 class="sub-heading">图标角标</h3>
+      <h3 class="sub-heading">图标角标含义</h3>
       <div class="table-wrap">
         <table>
-          <tr><th style="width:110px">角标</th><th>含义</th></tr>
-          <tr><td><span class="badge b-run">…</span></td><td class="d">任务正在后台执行</td></tr>
+          <tr><th style="width:110px">角标</th><th>说明</th></tr>
+          <tr><td><span class="badge b-run">…</span></td><td class="d">任务正在后台执行中</td></tr>
           <tr><td><span class="badge b-ok">12</span></td><td class="d">今日已成功发送的人数</td></tr>
-          <tr><td><span class="badge b-err">!</span></td><td class="d">需要你处理 —— 通常是抖音未登录或触发了安全验证，此时扩展会把标签页切到前台并发通知，一条消息都不会发</td></tr>
+          <tr><td><span class="badge b-err">!</span></td><td class="d">需要人工处理（通常是抖音未登录或触发安全验证），扩展会将标签页切到前台并发通知，不会发送任何消息</td></tr>
         </table>
       </div>
 
-      <h3 class="sub-heading">点击图标可以做什么</h3>
-      <div class="feature-grid">
-        <div class="feature-item">
-          <h3>查看今日状态</h3>
-          <p>一眼了解是否已执行、成功发送多少人、上次执行时间与当前定时模式。</p>
-        </div>
-        <div class="feature-item">
-          <h3>立即执行一次</h3>
-          <p>不想等下次启动或定时点，可手动触发；会忽略「今日已完成」标记。</p>
-        </div>
-        <div class="feature-item">
-          <h3>翻看执行日志</h3>
-          <p>逐条记录每位好友的发送、跳过与失败原因，支持随时清空。</p>
-        </div>
-      </div>
-
-      <h3 class="sub-heading">可配置项（弹窗 → 偏好设置）</h3>
+      <h3 class="sub-heading">可配置项（弹窗进入偏好设置）</h3>
       <div class="table-wrap">
         <table>
-          <tr><th style="width:140px">项目</th><th style="width:180px">默认值</th><th>说明</th></tr>
-          <tr><td>自动执行</td><td class="d">开启</td><td class="d">关闭后仅支持手动触发</td></tr>
+          <tr><th style="width:140px">项目</th><th style="width:185px">默认值</th><th>说明</th></tr>
+          <tr><td>自动执行</td><td class="d">开启</td><td class="d">关闭后仅支持在弹窗手动触发</td></tr>
           <tr><td>执行时机</td><td class="d">启动浏览器立即执行</td><td class="d">默认启动即跑；可切换为每日定时执行并自定义时刻（如 <code>09:00</code>）</td></tr>
-          <tr><td>发送内容</td><td class="d">🔥 火花表情</td><td class="d">可改成其他 emoji 或短语；<b>不要填 <code>[火花]</code></b> 这类方括号写法，抖音会原样显示为文字</td></tr>
-          <tr><td>单次上限</td><td class="d">50 人</td><td class="d">最大 100</td></tr>
-          <tr><td>发送间隔</td><td class="d">2–5 秒随机</td><td class="d">已刻意放缓，不建议调快</td></tr>
-          <tr><td>白 / 黑名单</td><td class="d">空</td><td class="d">白名单强制纳入，黑名单永久排除，支持模糊匹配</td></tr>
-          <tr><td>聊天页地址</td><td class="d"><code>/chat?isPopup=1</code></td><td class="d">失败时自动回退 <code>/chat</code>、<code>/im</code></td></tr>
+          <tr><td>发送内容</td><td class="d">🔥 火花表情</td><td class="d">可改为其他表情或短语；不要填写 <code>[火花]</code> 这类方括号写法，抖音会原样显示为文字</td></tr>
+          <tr><td>单次上限</td><td class="d">50 人</td><td class="d">最高可设 100</td></tr>
+          <tr><td>发送间隔</td><td class="d">2 至 5 秒随机</td><td class="d">刻意放缓以贴近人工节奏，不建议调快</td></tr>
+          <tr><td>白与黑名单</td><td class="d">空</td><td class="d">白名单强制纳入，黑名单永久排除，支持包含匹配</td></tr>
+          <tr><td>聊天页地址</td><td class="d"><code>/chat?isPopup=1</code></td><td class="d">不可用时自动依次回退 <code>/chat</code> 与 <code>/im</code></td></tr>
         </table>
       </div>
     </div>
@@ -1230,14 +1249,14 @@ footer .links a:hover { color: var(--lg-accent); text-decoration: none; }
     <div class="wrap">
       <div class="sec-head">
         <h2>常见问题</h2>
-        <p>关于幂等防重复、风控、隐私与抖音改版容灾的详细解答。</p>
+        <p>关于防重复机制、风控边界、隐私与页面改版容灾的说明。</p>
       </div>
 
       <div class="faq-list">
         <details class="lg-surface faq-item" data-lg-specular>
           <summary><span>会给同一个人重复发消息吗？</span><span class="faq-chevron" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M9.3 6.3a1 1 0 0 1 1.4 0l5 5a1 1 0 0 1 0 1.4l-5 5a1 1 0 0 1-1.4-1.4L13.58 12 9.3 7.7a1 1 0 0 1 0-1.4Z"/></svg></span></summary>
           <div class="body">
-            <p>不会。是否已发一律以<b>页面上的实际聊天记录</b>为准，而非本地记录 —— 只要今天你或扩展已经发过消息，就会跳过。</p>
+            <p>不会。是否已发一律以<b>页面上的实际聊天记录</b>为准，而非本地记录，只要今天你或扩展已经发过消息就会跳过。</p>
             <p>此外还有三道保障：自动任务每天只成功执行一次；点开会话后校验头像确认是本人；发送校验失败只记录、绝不重发。</p>
           </div>
         </details>
@@ -1245,14 +1264,14 @@ footer .links a:hover { color: var(--lg-accent); text-decoration: none; }
         <details class="lg-surface faq-item" data-lg-specular>
           <summary><span>为什么火花还是断了？</span><span class="faq-chevron" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M9.3 6.3a1 1 0 0 1 1.4 0l5 5a1 1 0 0 1 0 1.4l-5 5a1 1 0 0 1-1.4-1.4L13.58 12 9.3 7.7a1 1 0 0 1 0-1.4Z"/></svg></span></summary>
           <div class="body">
-            <p>火花规则由抖音制定，通常要求<b>双方</b>当日均发送消息。扩展只能保证你这一侧发出，对方没回复仍可能中断。</p>
+            <p>火花规则由抖音制定，通常要求<b>双方</b>当日均发送消息。扩展只能保证你这一侧发出，对方未回复仍可能中断。</p>
           </div>
         </details>
 
         <details class="lg-surface faq-item" data-lg-specular>
           <summary><span>会不会触发风控？</span><span class="faq-chevron" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M9.3 6.3a1 1 0 0 1 1.4 0l5 5a1 1 0 0 1 0 1.4l-5 5a1 1 0 0 1-1.4-1.4L13.58 12 9.3 7.7a1 1 0 0 1 0-1.4Z"/></svg></span></summary>
           <div class="body">
-            <p>扩展只做和你手动操作完全一样的事：打开会话、输入文字、按回车。默认间隔 2–5 秒且每人每天仅一条，不建议调快。使用自动化操作的风险请自行评估。</p>
+            <p>扩展只做与你手动操作相同的动作：打开会话、输入文字、按回车。默认间隔 2 至 5 秒且每人每天仅一条，不建议调快。使用自动化操作的风险请自行评估。</p>
           </div>
         </details>
 
@@ -1266,23 +1285,23 @@ footer .links a:hover { color: var(--lg-accent); text-decoration: none; }
         <details class="lg-surface faq-item" data-lg-specular>
           <summary><span>数据会上传吗？</span><span class="faq-chevron" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M9.3 6.3a1 1 0 0 1 1.4 0l5 5a1 1 0 0 1 0 1.4l-5 5a1 1 0 0 1-1.4-1.4L13.58 12 9.3 7.7a1 1 0 0 1 0-1.4Z"/></svg></span></summary>
           <div class="body">
-            <p>不会。配置与日志仅保存在你的浏览器本地存储中，扩展没有任何对外通信代码，源码完全公开可审计。</p>
+            <p>不会。配置与日志仅保存在浏览器本地存储中，扩展没有任何对外通信代码，源码完全公开可审计。</p>
           </div>
         </details>
 
         <details class="lg-surface faq-item" data-lg-specular>
           <summary><span>抖音改版后不工作了怎么办？</span><span class="faq-chevron" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M9.3 6.3a1 1 0 0 1 1.4 0l5 5a1 1 0 0 1 0 1.4l-5 5a1 1 0 0 1-1.4-1.4L13.58 12 9.3 7.7a1 1 0 0 1 0-1.4Z"/></svg></span></summary>
           <div class="body">
-            <p>识别逻辑集中在一个文件里，并支持在设置页「高级」中用 JSON 覆盖，无需改代码。例如会话列表类名变了：</p>
+            <p>识别逻辑集中在一个文件里，并支持在设置页「高级」中用 JSON 覆盖，无需改代码。例如会话列表类名变更时：</p>
             <p><code>{ "conversationList": { "css": [".新的类名"] } }</code></p>
-            <p>也可以到 <a href="https://github.com/TomShi11/douyin-spark-keeper/issues" target="_blank" rel="noopener">GitHub Issues</a> 反馈，或直接更新到最新版本。</p>
+            <p>也可以到 <a href="https://github.com/TomShi11/douyin-spark-keeper/issues" target="_blank" rel="noopener">GitHub Issues</a> 反馈，或更新至最新版本。</p>
           </div>
         </details>
 
         <details class="lg-surface faq-item" data-lg-specular>
           <summary><span>能在 Chrome 上用吗？</span><span class="faq-chevron" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M9.3 6.3a1 1 0 0 1 1.4 0l5 5a1 1 0 0 1 0 1.4l-5 5a1 1 0 0 1-1.4-1.4L13.58 12 9.3 7.7a1 1 0 0 1 0-1.4Z"/></svg></span></summary>
           <div class="body">
-            <p>可以。扩展基于 Manifest V3，Chrome 114+ 用同样方式在 <code>chrome://extensions/</code> 加载即可，主要在 Edge 上测试。</p>
+            <p>可以。扩展基于 Manifest V3，Chrome 114 及以上版本可在 <code>chrome://extensions/</code> 按相同步骤加载，主要在 Edge 上测试。</p>
           </div>
         </details>
       </div>
@@ -1291,19 +1310,18 @@ footer .links a:hover { color: var(--lg-accent); text-decoration: none; }
 </main>
 
 <footer>
-  <div class="wrap">
+  <div class="wrap footer-inner">
     <div class="links">
       <a href="https://github.com/TomShi11/douyin-spark-keeper/releases/latest/download/douyin-spark-keeper.zip">下载扩展</a>
       <a href="https://github.com/TomShi11/douyin-spark-keeper" target="_blank" rel="noopener">源码</a>
       <a href="https://github.com/TomShi11/douyin-spark-keeper/releases" target="_blank" rel="noopener">历史版本</a>
       <a href="https://github.com/TomShi11/douyin-spark-keeper/issues" target="_blank" rel="noopener">反馈问题</a>
     </div>
-    <p style="margin:0">MIT 开源 · 与抖音及字节跳动无任何关联 · 仅用于自动化个人日常操作</p>
+    <p class="footer-note">MIT 开源，与抖音及字节跳动无任何关联，仅用于自动化个人日常操作。</p>
   </div>
 </footer>
 
 <script>
-// 指针跟随液态镜面高光 (LiquidUI Specular Rim)
 document.querySelectorAll('[data-lg-specular]').forEach(function (el) {
   el.addEventListener('pointermove', function (event) {
     var rect = el.getBoundingClientRect();
@@ -1312,16 +1330,10 @@ document.querySelectorAll('[data-lg-specular]').forEach(function (el) {
   });
 });
 
-// 轻量浅色 / 深色外观切换（默认跟随系统 prefers-color-scheme）
 (function () {
   var root = document.documentElement;
   var btn = document.getElementById('themeToggle');
   if (!btn) return;
-  var saved = null;
-  try { saved = localStorage.getItem('dsk-site-theme'); } catch (e) {}
-  if (saved === 'light' || saved === 'dark') {
-    root.setAttribute('data-theme', saved);
-  }
   btn.addEventListener('click', function () {
     var current = root.getAttribute('data-theme');
     if (!current) {
